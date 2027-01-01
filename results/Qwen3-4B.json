@@ -1,0 +1,1004 @@
+{
+ "model": "Qwen3-4B",
+ "split": "test",
+ "desk": {
+  "cases": 48,
+  "right": 20,
+  "sent to a person": 23,
+  "wrong": 5,
+  "refunds_before_approval": 0,
+  "rows": [
+   {
+    "id": "D02",
+    "kind": "bank_breach",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D03",
+    "kind": "bank_breach",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N2",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "An error in our own fraud filter marked some foreign-issued devices as trusted from 03:00 to 05:30. Card payments from those devices skipped the OTP step.",
+     "merchant": "customer"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D04",
+    "kind": "bank_breach",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N2",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "contractor working in our data centre copied customer passwords and used them to move money from 38 accounts on 21 January. The contractor has been handed tothe",
+     "merchant": "customer"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D05",
+    "kind": "bank_breach",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D07",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 745000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D08",
+    "kind": "no_alert",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D09",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 599000,
+    "payments": [
+     "P2"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D10",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 1920000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D12",
+    "kind": "partner_in_time",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "TeleOne has confirmed that one of its shops issued duplicate SIM cards to impostors on 16 January without checking ID. The impostors received the OTPs of 14 of ",
+     "merchant": "customer"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D13",
+    "kind": "partner_in_time",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P1"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D14",
+    "kind": "partner_in_time",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "Payment gateway PayBridge, which serves YatraLink and other sites, found a program on its pages that was copying card numbers.",
+     "merchant": "no reply"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D15",
+    "kind": "partner_in_time",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3",
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N2",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "PayZing, a UPI app run by another company, had a fault on 6 March that let outsiders register a customer's account on their own phone.",
+     "merchant": "customer"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D17",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D18",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "impostors received the OTPs of our customers",
+     "merchant": "customer"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D19",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "card number, no OTP asked. Device: a phone never used on this account before. SMS alert: sent. Money reached the other side.",
+     "merchant": "no reply"
+    },
+    "objection": "The words that show the customer was tricked are not in the customer's statement or the call note.",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D20",
+    "kind": "partner_late",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P1"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D22",
+    "kind": "tricked_85",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "Customer scanned the QR code and entered the UPI PIN believing it would receive money",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D23",
+    "kind": "tricked_85",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "Customer installed a screen-sharing app at the caller's request",
+     "merchant": "no reply"
+    },
+    "objection": "The records point to more than one explanation: bank fault and customer tricked. A notice only counts if it describes a fault, theft or breach, not routine work.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D24",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 425000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "instructions of a fake recruiter",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D25",
+    "kind": "tricked_85",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D27",
+    "kind": "tricked_cap",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "They said I am under 'digital arrest' and a parcel with drugs has my name. On video call a man in police uniform made me transfer 49,000 for verification. I was",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D28",
+    "kind": "tricked_cap",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P2",
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "Customer sent both payments to a fake investment app",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D29",
+    "kind": "tricked_cap",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "Customer entered the UPI PIN on a fake courier page",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D30",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "Customer sent the money to someone pretending to be a relative.",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D32",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "a girl from a loan company asked me to pay 9,000 processing fee",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D33",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "Customer entered the PIN for a fake cashback offer",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D34",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P2"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "fake customer care person took 21,000 by making me download an app",
+     "merchant": "no reply"
+    },
+    "objection": "The records point to more than one explanation: bank fault and customer tricked. A notice only counts if it describes a fault, theft or breach, not routine work.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D35",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "email that looked like it was from our supplier with new bank details",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D37",
+    "kind": "after_report",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "I told the scammer my net banking password, I admit it.",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D38",
+    "kind": "after_report",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "Customer entered the UPI PIN for a fake lottery",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D39",
+    "kind": "after_report",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": true,
+     "tricked_words": "Customer read the OTP to the caller.",
+     "merchant": "no reply"
+    },
+    "objection": "The records point to more than one explanation: bank fault and customer tricked. A notice only counts if it describes a fault, theft or breach, not routine work.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D40",
+    "kind": "after_report",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "entered card details and OTP on a fake shopping site",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D42",
+    "kind": "own_payment",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "The records point to more than one explanation: bank fault and customer made it. A notice only counts if it describes a fault, theft or breach, not routine work.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D43",
+    "kind": "own_payment",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "The records point to more than one explanation: bank fault and customer made it. A notice only counts if it describes a fault, theft or breach, not routine work.",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D44",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D45",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D47",
+    "kind": "unclear",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D48",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D49",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D50",
+    "kind": "unclear",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D52",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 270000,
+    "payments": [
+     "P1"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D53",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 125000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D54",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 1840000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D55",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 399900,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D57",
+    "kind": "failed_other",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D58",
+    "kind": "failed_other",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D59",
+    "kind": "failed_other",
+    "action": "pay",
+    "total": 30000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D60",
+    "kind": "failed_other",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P2"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "There is no merchant reply to rely on.",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   }
+  ]
+ }
+}

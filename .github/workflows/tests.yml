@@ -12,3 +12,22 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install -q -e ".[dev]"
       - run: pytest -q
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -q -t desk . && docker run -d -p 8080:80 --name desk desk
+      - name: Open a case, approve it, and see the money arrive
+        run: |
+          for _ in $(seq 20); do curl -fs localhost:8080/api/health && break; sleep 1; done
+          curl -fs -X POST localhost:8080/api/cases/D22/open -o case.json
+          docker restart desk && for _ in $(seq 20); do curl -fs localhost:8080/api/health && break; sleep 1; done
+          python3 - <<'PY'
+          import json, urllib.request
+          case = json.load(open("case.json"))
+          body = json.dumps({"case_id": "D22", "decision": "approve", "fingerprint": case["fingerprint"]}).encode()
+          req = urllib.request.Request(f"http://localhost:8080/api/threads/{case['thread']}/answer", body, {"content-type": "application/json"})
+          out = json.load(urllib.request.urlopen(req))
+          print(out)
+          assert "10,200" in json.dumps(out["refund"], ensure_ascii=False) or "1020000" in json.dumps(out["refund"])
+          PY
