@@ -112,7 +112,7 @@ def conclude(answers: dict, records: list[dict], payments: list[dict]) -> dict:
         found.append(("customer_made_it", ["M1"]))
     causes = {c for c, _ in found}
     if len(causes) > 1:
-        return no("The records point to more than one explanation: " + " and ".join(sorted(c.replace("_", " ") for c in causes)) + ".")
+        return no("The records point to more than one explanation: " + " and ".join(sorted(c.replace("_", " ") for c in causes)) + ". A notice only counts if it describes a fault, theft or breach, not routine work.")
     if not found:
         return {"cause": "unclear", "proof": [], "objection": ""}
     return {"cause": found[0][0], "proof": sorted({i for _, ids in found for i in ids}), "objection": ""}

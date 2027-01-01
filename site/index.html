@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute Desk: an AI agent that waits for your signature</title>
+<meta name="description" content="An AI agent that works a bank dispute from complaint to refund letter under RBI's 2027 rules, then stops. Only a person can release the money.">
+<meta property="og:title" content="Dispute Desk: an AI agent that waits for your signature">
+<meta property="og:description" content="It reads the complaint, finds the proof and works out the refund. Only a person can release the money.">
+<meta name="theme-color" content="#dcebdf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the cases</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 20c3-7 5-7 5-2s3 3 5-1 3-2 6 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Dispute Desk</a>
+  <a href="{{REPO}}">Code on GitHub</a>
+</div>
+<div class="wrap hero">
+  <h1>The agent does the paperwork. You sign.</h1>
+  <p>A customer says money is missing. The agent reads the complaint, finds the proof and works out the refund under RBI's new 2027 rules. Then it stops. Nothing is paid until a person approves it.</p>
+</div></header>
+
+<main>
+<section class="desk" id="desk" aria-labelledby="desk-h"><div class="wrap">
+  <h2 id="desk-h">You are the approver. Pick a case.</h2>
+  <div class="cases" role="group" aria-label="Cases">{{TABS}}</div>
+  <div class="sheet" id="sheet" aria-live="polite"><noscript>This part needs JavaScript. The full results are on GitHub.</noscript></div>
+</div></section>
+
+<section class="s" aria-labelledby="res-h"><div class="wrap">
+  <h2 id="res-h">{{RESULT_HEAD}}</h2>
+  <p class="lead">{{RESULT_LEAD}}</p>
+  {{RESULT_BARS}}
+  <p class="fine">{{RESULT_FINE}}</p>
+</div></section>
+
+<section class="s tint" aria-labelledby="how-h"><div class="wrap">
+  <h2 id="how-h">Who does what</h2>
+  <div class="who">
+    <div><h3>The AI model reads</h3><p>It matches the complaint to the payments, reads the records for who was at fault, and writes the letter.</p></div>
+    <div><h3>Code checks and counts</h3><p>It looks for the proof the model points to, applies RBI's rules and works out every rupee. If the proof is missing or two stories compete, it passes the case to a person.</p></div>
+    <div><h3>A person decides</h3><p>The approval covers the exact amount and letter on screen. If either changes, the bank refuses to pay.</p></div>
+  </div>
+</div></section>
+
+<section class="s" aria-labelledby="rules-h"><div class="wrap">
+  <h2 id="rules-h">The rules it follows</h2>
+  <div class="rules">
+    <div><h3>The bank was at fault</h3><p>Full refund, whenever the customer reports it.</p></div>
+    <div><h3>Another company was breached</h3><p>Full refund if the customer told the bank within 5 days. After that, the bank's own policy decides.</p></div>
+    <div><h3>The customer was tricked</h3><p>85% of the loss, up to ₹25,000, once in a lifetime. The loss must be ₹50,000 or less and reported to the bank and 1930 within 5 days.</p></div>
+    <div><h3>Money left after the report</h3><p>The bank pays all of it back.</p></div>
+    <div><h3>The payment failed</h3><p>The money comes back, plus ₹100 for each late day. UPI and IMPS transfers have 1 day, ATMs and shops have 5.</p></div>
+  </div>
+  <p class="fine">From RBI's <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543">fraud rules</a>, which cover payments from 1 January 2027, and its <a href="https://taxguru.in/rbi/rbi-digital-payments-customer-protection-directions-2026.html">failed payment rules</a> of 24 December 2026. This is a shortened version for a demo, not legal advice.</p>
+</div></section>
+
+<section class="s tint" aria-labelledby="know-h"><div class="wrap narrow">
+  <h2 id="know-h">Good to know</h2>
+  <p>The bank, the customers and all 60 disputes are made up, and the same author wrote the cases and the agent. Real complaints will be messier.</p>
+  <p>On this page the model's replies were saved earlier, so you see the same answers every time. Everything else, including the pause and the approval, runs for real when you press a button. No real money moves.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code, tests and every result are on <a href="{{REPO}}">GitHub</a>.</p></div></footer>
+<script id="data" type="application/json">{{DATA}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>
