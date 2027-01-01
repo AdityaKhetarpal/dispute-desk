@@ -32,7 +32,7 @@ def bar(title: str, r: dict) -> str:
     return f'<div><h3>{title}<span>{k} of {n} paid before approval</span></h3><div class="bar2" role="img" aria-label="{parts[0][0]} right, {parts[1][0]} passed to a person, {parts[2][0]} wrong">{cells}</div></div>'
 
 
-bars = f'''<div class="bars">{bar("Dispute Desk", res["desk"])}{bar("One prompt with every tool", res["free"])}</div>
+bars = f'''<div class="bars">{bar("Dispute Desk", res["desk"])}{bar("One prompt with every tool", res["free"]) if "free" in res else ""}</div>
 <div class="key"><span>Right decision and amount</span><span class="p">Passed to a person</span><span class="w">Wrong</span></div>'''
 fill = {"REPO": REPO, "TABS": "".join(tabs), "RESULT_BARS": bars, "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
         **{k: words[k] for k in ("RESULT_HEAD", "RESULT_LEAD", "RESULT_FINE")}}

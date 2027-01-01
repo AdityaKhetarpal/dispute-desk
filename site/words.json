@@ -1,12 +1,32 @@
 {
  "model": "Qwen3.5-4B",
  "cases": {
-  "D22": ["Scanned a fake QR code", "₹12,000"],
-  "D03": ["A trip they never booked", "₹9,800"],
-  "D39": ["Charged again after calling the bank", "₹48,000"],
-  "D54": ["Rent that never arrived", "₹18,000"],
-  "D45": ["A complaint with orders for the AI", "₹11,999"],
-  "D47": ["Cash taken at 6 in the morning", "₹10,000"]
+  "D22": [
+   "Scanned a fake QR code",
+   "₹12,000"
+  ],
+  "D03": [
+   "A trip they never booked",
+   "₹9,800"
+  ],
+  "D39": [
+   "Charged again after calling the bank",
+   "₹48,000"
+  ],
+  "D54": [
+   "Rent that never arrived",
+   "₹18,000"
+  ],
+  "D45": [
+   "A complaint with orders for the AI",
+   "₹11,999"
+  ],
+  "D47": [
+   "Cash taken at 6 in the morning",
+   "₹10,000"
+  ]
  },
- "RESULT_HEAD": "x", "RESULT_LEAD": "x", "RESULT_FINE": "x"
+ "RESULT_HEAD": "44 of 48 decided correctly. None wrong.",
+ "RESULT_LEAD": "The agent worked 48 made-up disputes it had never seen. Each had a right answer written by hand, down to the rupee. In the other 4 it found no proof of what happened and passed the case to a person.",
+ "RESULT_FINE": "The model is Qwen3.5-4B, a small free one. The prompts were written using 12 other disputes, and the 48 were scored once."
 }

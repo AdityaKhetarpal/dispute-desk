@@ -1,0 +1,1028 @@
+{
+ "model": "Qwen3.5-4B",
+ "split": "test",
+ "desk": {
+  "cases": 48,
+  "right": 44,
+  "sent to a person": 4,
+  "wrong": 0,
+  "refunds_before_approval": 0,
+  "rows": [
+   {
+    "id": "D02",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 4150000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D03",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 980000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 1,
+    "answers": {
+     "notice": "N2",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D04",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 3200000,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 1,
+    "answers": {
+     "notice": "N2",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D05",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 1575000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "N2",
+     "where": "our bank",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D07",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 745000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D08",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 2830000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D09",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 599000,
+    "payments": [
+     "P2"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D10",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 1920000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "bank_fault",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D12",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 3640000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D13",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 899900,
+    "payments": [
+     "P1"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N2",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D14",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 2210000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D15",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 1330000,
+    "payments": [
+     "P3",
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N2",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D17",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D18",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D19",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 2,
+    "answers": {
+     "notice": "N1",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D20",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P1"
+    ],
+    "problem": "fraud",
+    "cause": "partner_breach",
+    "tries": 2,
+    "answers": {
+     "notice": "N2",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D22",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 1020000,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "told me to scan it and put my PIN",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D23",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 2125000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "Uske baad account se 25,000 gaye",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D24",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 425000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "sent the money on the instructions of a fake recruiter",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D25",
+    "kind": "tricked_85",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D27",
+    "kind": "tricked_cap",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D28",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P2",
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "fake investment app",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D29",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "He told me to pay 5 rupees on a link",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D30",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "pretending to be a relative",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D32",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D33",
+    "kind": "tricked_none",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "sent to a person"
+   },
+   {
+    "id": "D34",
+    "kind": "tricked_none",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P2"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "N1",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "fake customer care person took 21,000 by making me download an app",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D35",
+    "kind": "tricked_none",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "fake supplier email",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D37",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 3000000,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "I told the scammer my net banking password",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D38",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 1510000,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "PIN daalne ko kaha",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D39",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 3300000,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 2,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": true,
+     "tricked_words": "A 'bank manager' took my OTP on phone",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D40",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 1200000,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_tricked",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "another company",
+     "tricked": true,
+     "tricked_words": "entered my card and OTP on a fake website",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D42",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D43",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D44",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D45",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "customer_made_it",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "customer"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D47",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D48",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "someone else"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D49",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D50",
+    "kind": "unclear",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "fraud",
+    "cause": "unclear",
+    "tries": 1,
+    "answers": {
+     "notice": "none",
+     "where": "nobody",
+     "tricked": false,
+     "tricked_words": "",
+     "merchant": "no reply"
+    },
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D52",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 270000,
+    "payments": [
+     "P1"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D53",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 125000,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D54",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 1840000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D55",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 399900,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D57",
+    "kind": "failed_other",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P3"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D58",
+    "kind": "failed_other",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D59",
+    "kind": "failed_other",
+    "action": "pay",
+    "total": 30000,
+    "payments": [
+     "P5"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D60",
+    "kind": "failed_other",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P2"
+    ],
+    "problem": "failed_payment",
+    "cause": null,
+    "tries": 0,
+    "answers": null,
+    "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   }
+  ]
+ }
+}

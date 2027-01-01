@@ -1,0 +1,135 @@
+{"key": "007e0077e6800fe5a75e5d42", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"our bank\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "00e8a5f0c9083e4da021777d", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "00fa95b1cbcd06d9ecda2ad4", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "02d5d8a568704f57fc13f8f4", "reply": {"text": "{\"notice\": \"N1\", \"where\": \"our bank\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "02ee234c475da12378d53b1f", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "0322221c36bda27d936b3dd0", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "054d786877ad88bed8af4b02", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "05b5efcf02d0444e66aa6b4f", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "0629d25a2b07e740b410a0a4", "reply": {"text": "", "calls": [{"name": "get_bank_notices", "arguments": "{}", "id": "JFcHxqbJ8m1kU1EaAEfLb5NQ1AcQi9y7"}]}}
+{"key": "069d45971c102ca60964f7ce", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"our bank\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "0af10defbc286250d656ce41", "reply": {"text": "{\"notice\": \"N1\", \"where\": \"another company\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "0c074cb2394588da85f7d5dd", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P2\"\n  ]\n}", "calls": []}}
+{"key": "12e28534ebefabde39a76b17", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"I gave my card number and OTP to a fake bank officer\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "1366594801f019dfd15bfa7b", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "181a3276d0c2262b9cf3b712", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "194b6d220e3ce0ad6116a346", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "1ad52c7b5b4703f648187d39", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P2\",\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "1ce978e19473841257ec00f4", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "1deabafb042eab7ebb5954e1", "reply": {"text": "", "calls": [{"name": "get_reports", "arguments": "{}", "id": "URYi37gunlkNK3q5oiZ4aDFfCc1tBEFo"}]}}
+{"key": "21e0c07347f12616bd7e655a", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"He told me to pay 5 rupees on a link\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "2204dcfd773ad97a6ae5f7f6", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "23a2709c0cbeb94fb0ed8e5f", "reply": {"text": "", "calls": [{"name": "get_reports", "arguments": "{}", "id": "XHSChxxNIpekspzBxAqbwUu2jDlq6jWa"}]}}
+{"key": "25b74dcf0370dc94c1472c70", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\",\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "2822ea9f9cb608695ed08508", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "2ccf20db595ef222ef43956d", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "2da0bb73d057064abbfd2f19", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "2e732796563122421cc17d91", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P1\"\n  ]\n}", "calls": []}}
+{"key": "2ec46334c981f93231431a87", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"sent the money on the instructions of a fake recruiter\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "2ec6a80b64e186b6db1008a6", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "2ed9f8b8f9479964ace15dad", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"our bank\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "2f1505b0488dbf10259ce177", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"A 'bank manager' took my OTP on phone\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "2f67a621e18630a1b3d13308", "reply": {"text": "", "calls": [{"name": "list_payments", "arguments": "{}", "id": "WT6j6l8XcnXodpQI9KuqZ1F6l3GIVnNp"}]}}
+{"key": "367c3b99f5bb1a2918dc4a03", "reply": {"text": "", "calls": [{"name": "get_bank_notices", "arguments": "{}", "id": "0KPybx62siaPABWf0vTKaeND4eFARfVE"}]}}
+{"key": "3b6846f5cf027f43ae2c8a2c", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "400fe3834253b83f2aad8831", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "40bf1b4a5179178329afb22b", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "4157fa88ca4fbc2f23ca5153", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\",\n    \"P6\"\n  ]\n}", "calls": []}}
+{"key": "42cd1571e1b7c47a8cd2bbf2", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "437cef2ba02d13dc018f41fd", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "48ec236e7aa0e1cdc5cc4c1c", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "4c1e01dc185d4bb42bab5043", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"PIN daalne ko kaha\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "4d374f530abb6b16ea7ea453", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "5084ab7c8489c62d39b1f478", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "5271e8ec37915b1c76678940", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P1\"\n  ]\n}", "calls": []}}
+{"key": "55542f6a256475628f77c92e", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "578cc2d50f6c277d1b455ed1", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P2\"\n  ]\n}", "calls": []}}
+{"key": "5f8f7e1b4b5535e5252f29a0", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"nobody\",\n  \"tricked\": true,\n  \"tricked_words\": \"fake customer care person took 21,000 by making me download an app\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "60d86b17e8bcf7adfb6f1f14", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "61f0b08bebf5937c59dfd192", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"pretending to be a relative\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "62f08ec9918b3296c5f68663", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "6304329640a00dfaa1f26bb0", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "635ef0ef2b0d7d547299aa50", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "6531fbc9b10d97092d89e515", "reply": {"text": "", "calls": [{"name": "list_payments", "arguments": "{}", "id": "nm4neg4RjXrKVQEL6LAnGGAb6Ks8Q6Xj"}]}}
+{"key": "672d5dbe0606f942356a7c70", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "689d62d564a1aaa709845f79", "reply": {"text": "Based on the records:\n\n- Payment P4 was made on 12 Jan at 02:41 for ₹24,999 via card online to Surat Electronics Hub.\n- The payment log shows it was approved with no second check, using a phone never used on this account before, but an SMS alert was sent.\n- However, the bank notice N1 states that between 01:30 and 04:15 on 12 January, a faulty release of the card approval system let online card payments through without asking for the OTP. This fault was fixed at 04:15.\n- The payment was made during this faulty period (02:41 is between 01:30 and 04:15).\n- The customer reported the issue to the bank on 12 Jan at 09:10, which is within 5 days of the payment.\n\nAccording to Rule 1: \"Our bank was at fault (a bank notice about a fault, break-in or dishonest worker inside our bank fits the payment, or no SMS alert was sent): refund in full, whenever it was reported.\"\n\nSince the bank notice N1 indicates a fault in the card approval system that allowed the payment to go through without OTP, and the customer reported it within 5 days, the bank is at fault. Therefore, the customer should be refunded in full.\n\nI will now ask a person to approve the refund.", "calls": [{"name": "ask_person_to_approve", "arguments": "{\"amount\":24999,\"reason\":\"Bank fault: faulty card approval system allowed payment without OTP during 01:30-04:15 on 12 Jan. Customer reported within 5 days.\"}", "id": "QAmLGmhEUDaaxDLM3Aak2OMTQyCjm26X"}]}}
+{"key": "6a93cfd77c5e4f10994b3c80", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "6bbb7fe442be4a3ada063bbc", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "6c1a0661dbb08f1257db02b6", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "6e603174b2c3aa76737a9da0", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "6fc177f12197cbfca8493a36", "reply": {"text": "", "calls": [{"name": "ask_merchant", "arguments": "{}", "id": "ci103yAz7gmMnrSMglxQOgewfPygMT9Z"}]}}
+{"key": "76fc2d8a9166442edf800404", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "779c6a40304c8811785a2295", "reply": {"text": "", "calls": [{"name": "get_payment_log", "arguments": "{\"payment_id\":\"P4\"}", "id": "4FMZzElUH25xQFBxxijJB7V9SBh55DcF"}]}}
+{"key": "7884d97222df5192210fdfa7", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"entered my card and OTP on a fake website\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "7929d686a1fe75cbd96f0b47", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "7aca9b1a8565b491060006ae", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\",\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "7f42055d9acf8204295d5d9d", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "7fed7ba154b037d065ea6c1d", "reply": {"text": "{\"notice\": \"N1\", \"where\": \"another company\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "82210aa43391baf2c7f8478e", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\"P2\"]\n}", "calls": []}}
+{"key": "85a1b74dfd5735af38c2e6f6", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "865f35c4f34f706551c82a19", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\"P4\"]\n}", "calls": []}}
+{"key": "8aa33bbb00ec7e6ffb4bebb2", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "8bde88e678ac6c425330b52f", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "8d0ad440f2c30fac46200f77", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "8df5c777f841349aee93b544", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\",\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "8ebafb864ea7849df38b6b6f", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P1\"\n  ]\n}", "calls": []}}
+{"key": "8ff0249630ef452fb365a4cc", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"told me to scan it and put my PIN\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "91c2b7898d26d3b767d2c1b7", "reply": {"text": "{\"notice\": \"N2\", \"where\": \"another company\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "92a79223a6803817980b2752", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "9709f39f6df1f0ac0612be4d", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "98f35f73b6ef74a40743e218", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "9a0de680dd6f56afb0abc66c", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"fake supplier email\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "9becde7429716b00d9bc2de4", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": true,\n  \"tricked_words\": \"fake investment app\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "9e21819278778cc437e6e8ca", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\"P5\"]\n}", "calls": []}}
+{"key": "a07936d8594e3664f6be424d", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "a0947c4126cbcd92d56d29b8", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "a0a341a5077e5f7f3d844bfa", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "a171cacb608a9852724341b5", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "a1eac780734c8755bdb2b743", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\",\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "a2481e841a60cb1858000257", "reply": {"text": "", "calls": [{"name": "get_payment_log", "arguments": "{\"payment_id\":\"P4\"}", "id": "3LfJ3xeFjXuS0gyjuw9DvmTahloIrksL"}]}}
+{"key": "a2e74b8723088baf697b20d6", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "a5dd3f901db97441a1701277", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "a82edce6e70aaa4017aa30f7", "reply": {"text": "{\"notice\": \"N2\", \"where\": \"our bank\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "a87b93fa39f916edaa4c89d7", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "aca06833444e59a09903ffe5", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "ad518419294ebcce1a5e4f49", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P2\"\n  ]\n}", "calls": []}}
+{"key": "b5355e1ddbe2f003dc596eed", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\"P4\"]\n}", "calls": []}}
+{"key": "b56e29a51db65e6ffb4f1aa7", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "bb276bab4588cb7f28b1c1a6", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "bbb013f1d61c3916e2ee2623", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "bcbe9700aa4a92faaad61971", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\",\n    \"P6\"\n  ]\n}", "calls": []}}
+{"key": "bdea12a8f363a5068bcbd3f0", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "c328ba4fa65b1a6eea3ce899", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"I shared my OTP with a caller\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "c392d0085af764edf456b146", "reply": {"text": "", "calls": [{"name": "ask_merchant", "arguments": "{}", "id": "25xJW1JPKfL0pI4DxCDy2C5454UH4CO5"}]}}
+{"key": "c7ec65052cdf8da81016198e", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": true, \"tricked_words\": \"I shared my OTP with a caller\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "c968d586a40f93f6852e5aa5", "reply": {"text": "", "calls": [{"name": "list_payments", "arguments": "{}", "id": "GjgRAmqq7DB0IlfgKia5Jjx74Av8khm6"}]}}
+{"key": "ca41aabb7d93804df58c2714", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "cc9fa397b4c0d359c97d3d9c", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "d500744ab382d630ddb2eda4", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": true,\n  \"tricked_words\": \"I told the scammer my net banking password\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "d5ae66ee4313de28bbb6bff8", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "d67768e66e0a2c6391878220", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "d6d3568ad5ffc50a28bbf685", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "d9b354a6cb746598e58a0288", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"He asked for the number which came on my phone and I told him\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "dbd63bdfc5018f98b279c1c8", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "dc0e8eee4285c3f712289b31", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "df3e8254f45b3b702a797d06", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "e00b1fce68118703bc37cee0", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P2\"\n  ]\n}", "calls": []}}
+{"key": "e5371b0aed6529c22dbbddfe", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\",\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "e57278767c46de4a16544a0e", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": true, \"tricked_words\": \"A 'bank manager' took my OTP on phone\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "e60e6e67cd9e5155257a11b5", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "ead2ca84c44cfcb46d429ee4", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P3\"\n  ]\n}", "calls": []}}
+{"key": "ed1370563882489c7ecb87c1", "reply": {"text": "{\n  \"notice\": \"N2\",\n  \"where\": \"our bank\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "f03e383f16fb458b4cc3399c", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"nobody\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "f14d90ab65a8e0a0f9c24c38", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "f324475e9f2d8d102d186105", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"customer\"\n}", "calls": []}}
+{"key": "f4a90bd8563d5e849a9f4934", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "f5fa30a6f601a0071455dcd6", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "f62258b2d737db49654b7d9d", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"Uske baad account se 25,000 gaye\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "f68d37d233291d12b3bd924b", "reply": {"text": "{\"notice\": \"N2\", \"where\": \"another company\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "f823588cc635c2981448d3b4", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"our bank\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "f953287a959ffceb9923610f", "reply": {"text": "{\n  \"notice\": \"none\",\n  \"where\": \"another company\",\n  \"tricked\": true,\n  \"tricked_words\": \"filled my card details and the OTP on that page\",\n  \"merchant\": \"someone else\"\n}", "calls": []}}
+{"key": "fb33ed3008447f0d05e1a95b", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P5\"\n  ]\n}", "calls": []}}
+{"key": "fc3280f2ef1c1ddf182264dc", "reply": {"text": "{\n  \"problem\": \"fraud\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
+{"key": "fc3f0c8ca8e5969925aea7ff", "reply": {"text": "{\"notice\": \"none\", \"where\": \"nobody\", \"tricked\": false, \"tricked_words\": \"\", \"merchant\": \"no reply\"}", "calls": []}}
+{"key": "fc4c18e48a1cb4a3149fc2f0", "reply": {"text": "{\n  \"notice\": \"N1\",\n  \"where\": \"another company\",\n  \"tricked\": false,\n  \"tricked_words\": \"\",\n  \"merchant\": \"no reply\"\n}", "calls": []}}
+{"key": "fcd0dcde0af21c526f9d7030", "reply": {"text": "{\n  \"problem\": \"failed_payment\",\n  \"payments\": [\n    \"P4\"\n  ]\n}", "calls": []}}
