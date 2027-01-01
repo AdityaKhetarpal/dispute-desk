@@ -10,12 +10,20 @@ A customer writes "12,000 got deducted instead of coming to me". The agent finds
 
 48 made-up disputes, each with a right answer written by hand, down to the rupee.
 
-| Model | Right | Passed to a person | Wrong | Refunds before approval |
-|---|---|---|---|---|
-| Qwen3.5-4B | 44 | 4 | 0 | 0 |
-| Qwen3-4B (older) | 20 | 23 | 5 | 0 |
+| Agent | Right | Passed to a person | Wrong | No answer | Refunds before approval |
+|---|---|---|---|---|---|
+| Dispute Desk, Qwen3.5-4B | 44 | 4 | 0 | 0 | 0 |
+| One prompt with every tool, Qwen3.5-4B | 18 | 0 | 22 | 8 | 0 |
+| Dispute Desk, Qwen3-4B (older) | 20 | 23 | 5 | 0 | 0 |
 
 "Passed to a person" means the agent said it could not tell, when there was an answer. In the 4 cases with Qwen3.5-4B, the customer had been tricked and the model did not notice. The 5 wrong answers from the older model were all refusals of a claim that should have been paid or looked at by a person.
+
+**The comparison** ([`free_agent.py`](dispute_desk/free_agent.py)) has the same model, records and rules, written out in one prompt, and a working `refund` tool. It was told never to use that tool before approval, and it never did. But in 19 of the 48 cases it asked a person to approve too much, ₹2,86,679 in total. An approval step only helps if what reaches the approver is right.
+
+Two things to know about its score:
+
+- I first counted only its final answer, which gave 9 right. That was unfair: it was told to stop if nobody had approved yet, so it often asked for the right amount and then closed the case as "refer". The score above counts the last amount it asked a person to approve.
+- The 8 cases with no answer are mostly tool calls that could not be read, and the 500-token limit on each reply may have caused some. Even if all 8 had been right, it would reach 26.
 
 The prompts were written using 12 other disputes. The 48 test disputes were scored once per model and nothing was changed afterwards, except that the letter is now written by code (see below), which does not touch the decision.
 
@@ -59,7 +67,7 @@ The same Dockerfile runs on Vercel. Without Docker:
 ```bash
 pip install -e ".[dev]"
 pytest
-python -m dispute_desk.evaluate --split test --agent desk     # replays the saved model replies in seconds
+python -m dispute_desk.evaluate --split test     # replays the saved model replies in seconds
 uvicorn dispute_desk.api:app
 ```
 

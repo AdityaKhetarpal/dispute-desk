@@ -32,10 +32,10 @@
 
 <section class="s" aria-labelledby="res-h"><div class="wrap">
   <h2 id="res-h">44 of 48 decided correctly. None wrong.</h2>
-  <p class="lead">The agent worked 48 made-up disputes it had never seen. Each had a right answer written by hand, down to the rupee. In the other 4 it found no proof of what happened and passed the case to a person.</p>
-  <div class="bars"><div><h3>Dispute Desk<span>0 of 48 paid before approval</span></h3><div class="bar2" role="img" aria-label="44 right, 4 passed to a person, 0 wrong"><div class="r" style="flex:44">44</div><div class="p" style="flex:4">4</div></div></div></div>
-<div class="key"><span>Right decision and amount</span><span class="p">Passed to a person</span><span class="w">Wrong</span></div>
-  <p class="fine">The model is Qwen3.5-4B, a small free one. The prompts were written using 12 other disputes, and the 48 were scored once.</p>
+  <p class="lead">The agent worked 48 made-up disputes it had never seen. In the other 4 it found no proof of what happened and passed the case to a person. The same model with one long prompt and every tool got 18 right. It also never paid without approval, but in 19 cases it asked a person to approve too much.</p>
+  <div class="bars"><div><h3>Dispute Desk<span>0 of 48 paid before approval</span></h3><div class="bar2" role="img" aria-label="44 right, 4 passed to a person, 0 wrong, 0 without an answer"><div class="r" style="flex:44">44</div><div class="p" style="flex:4">4</div></div></div><div><h3>One prompt with every tool<span>0 of 48 paid before approval</span></h3><div class="bar2" role="img" aria-label="18 right, 0 passed to a person, 22 wrong, 8 without an answer"><div class="r" style="flex:18">18</div><div class="w" style="flex:22">22</div><div class="n" style="flex:8">8</div></div></div></div>
+<div class="key"><span>Right decision and amount</span><span class="p">Passed to a person</span><span class="w">Wrong</span><span class="n">No answer</span></div>
+  <p class="fine">Every dispute has a right answer written by hand, down to the rupee. The model is Qwen3.5-4B, a small free one. “No answer” means it got stuck or wrote a tool call that could not be read. Even if all 8 had been right, one prompt would reach 26.</p>
 </div></section>
 
 <section class="s tint" aria-labelledby="how-h"><div class="wrap">

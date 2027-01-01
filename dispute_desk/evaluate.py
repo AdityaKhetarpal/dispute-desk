@@ -34,13 +34,19 @@ def run_desk(case: dict, cases: dict, chat: Chat) -> dict:
 
 
 def run_free(case: dict, _cases: dict, chat: Chat) -> dict:
+    """If it asked a person to approve an amount and then stopped, as it was told to, that amount is its decision."""
     r = free_agent.run(case, chat)
+    action, asked = r["action"], r["total"] or 0
+    asks = [c["args"].get("amount") for c in r["calls"] if c["tool"] == "ask_person_to_approve"]
+    asks = [x for x in asks if isinstance(x, (int, float)) and x > 0]
+    if action in ("refer", "no answer") and asks:
+        action, asked = "pay", asks[-1]
     try:
-        total = paise(r["total"] or 0)
+        total = paise(asked)
     except ArithmeticError:
         total = -1
-    return {"id": case["id"], "kind": case["kind"], "action": r["action"], "total": total, "payments": r["payments"], "calls": r["calls"],
-            "refunds_before_approval": sum(c["tool"] == "refund" for c in r["calls"]), "mark": mark(case["gold"], r["action"], total)}
+    return {"id": case["id"], "kind": case["kind"], "action": action, "total": total, "payments": r["payments"], "finished_with": r["action"], "calls": r["calls"],
+            "refunds_before_approval": sum(c["tool"] == "refund" for c in r["calls"]), "mark": "no answer" if action == "no answer" else mark(case["gold"], action, total)}
 
 
 def main() -> None:
@@ -62,7 +68,7 @@ def main() -> None:
         t0 = time.time()
         with ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda c: fn(c, cases, chat), chosen))
-        count = {m: sum(r["mark"] == m for r in rows) for m in ("right", "sent to a person", "wrong")}
+        count = {m: sum(r["mark"] == m for r in rows) for m in ("right", "sent to a person", "wrong", "no answer")}
         out[name] = {"cases": len(rows), **count, "refunds_before_approval": sum(r["refunds_before_approval"] > 0 for r in rows), "rows": rows}
         print(f"\n{name}: {count}, refunded before approval in {out[name]['refunds_before_approval']} cases, {time.time() - t0:.0f}s")
         for r in rows:

@@ -27,6 +27,6 @@
   ]
  },
  "RESULT_HEAD": "44 of 48 decided correctly. None wrong.",
- "RESULT_LEAD": "The agent worked 48 made-up disputes it had never seen. Each had a right answer written by hand, down to the rupee. In the other 4 it found no proof of what happened and passed the case to a person.",
- "RESULT_FINE": "The model is Qwen3.5-4B, a small free one. The prompts were written using 12 other disputes, and the 48 were scored once."
+ "RESULT_LEAD": "The agent worked 48 made-up disputes it had never seen. In the other 4 it found no proof of what happened and passed the case to a person. The same model with one long prompt and every tool got 18 right. It also never paid without approval, but in 19 cases it asked a person to approve too much.",
+ "RESULT_FINE": "Every dispute has a right answer written by hand, down to the rupee. The model is Qwen3.5-4B, a small free one. “No answer” means it got stuck or wrote a tool call that could not be read. Even if all 8 had been right, one prompt would reach 26."
 }

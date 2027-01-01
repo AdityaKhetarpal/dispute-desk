@@ -88,10 +88,10 @@ mark { background: var(--pad-tint); color: var(--pad-dark); box-decoration-break
 .bars h3 span { font-weight: 500; }
 .bar2 { display: flex; height: 62px; margin-top: 10px; gap: 2px; }
 .bar2 div { display: flex; align-items: center; padding: 0 12px; font-weight: 700; font-size: 24px; color: #fff; background: var(--pad); }
-.bar2 .p { background: #b7a9ea; color: var(--ink); } .bar2 .w { background: var(--bad); }
+.bar2 .p { background: #b7a9ea; color: var(--ink); } .bar2 .w { background: var(--bad); } .bar2 .n { background: #5c6b66; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; font-size: 16.5px; }
 .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; background: var(--pad); vertical-align: -1px; }
-.key .p::before { background: #b7a9ea; } .key .w::before { background: var(--bad); }
+.key .p::before { background: #b7a9ea; } .key .w::before { background: var(--bad); } .key .n::before { background: #5c6b66; }
 .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin-top: 28px; }
 .who > div { border-top: 3px solid var(--ink); padding-top: 14px; }
 .who p, .rules p { margin-top: 8px; }

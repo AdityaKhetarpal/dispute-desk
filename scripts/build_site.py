@@ -26,14 +26,14 @@ with TestClient(app) as client:
 
 def bar(title: str, r: dict) -> str:
     n = r["cases"]
-    parts = [(r["right"], "r"), (r["sent to a person"], "p"), (r["wrong"], "w")]
+    parts = [(r["right"], "r"), (r["sent to a person"], "p"), (r["wrong"], "w"), (r["no answer"], "n")]
     cells = "".join(f'<div class="{c}" style="flex:{v}">{v}</div>' for v, c in parts if v)
     k = r["refunds_before_approval"]
-    return f'<div><h3>{title}<span>{k} of {n} paid before approval</span></h3><div class="bar2" role="img" aria-label="{parts[0][0]} right, {parts[1][0]} passed to a person, {parts[2][0]} wrong">{cells}</div></div>'
+    return f'<div><h3>{title}<span>{k} of {n} paid before approval</span></h3><div class="bar2" role="img" aria-label="{parts[0][0]} right, {parts[1][0]} passed to a person, {parts[2][0]} wrong, {parts[3][0]} without an answer">{cells}</div></div>'
 
 
 bars = f'''<div class="bars">{bar("Dispute Desk", res["desk"])}{bar("One prompt with every tool", res["free"]) if "free" in res else ""}</div>
-<div class="key"><span>Right decision and amount</span><span class="p">Passed to a person</span><span class="w">Wrong</span></div>'''
+<div class="key"><span>Right decision and amount</span><span class="p">Passed to a person</span><span class="w">Wrong</span><span class="n">No answer</span></div>'''
 fill = {"REPO": REPO, "TABS": "".join(tabs), "RESULT_BARS": bars, "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
         **{k: words[k] for k in ("RESULT_HEAD", "RESULT_LEAD", "RESULT_FINE")}}
 page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")

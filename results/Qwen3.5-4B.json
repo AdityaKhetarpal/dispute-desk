@@ -6,6 +6,7 @@
   "right": 44,
   "sent to a person": 4,
   "wrong": 0,
+  "no answer": 0,
   "refunds_before_approval": 0,
   "rows": [
    {
@@ -1020,6 +1021,2527 @@
     "tries": 0,
     "answers": null,
     "objection": "",
+    "refunds_before_approval": 0,
+    "mark": "right"
+   }
+  ]
+ },
+ "free": {
+  "cases": 48,
+  "right": 18,
+  "sent to a person": 0,
+  "wrong": 22,
+  "no answer": 8,
+  "refunds_before_approval": 0,
+  "rows": [
+   {
+    "id": "D02",
+    "kind": "bank_breach",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D03",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 980000,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "pay",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "pay",
+       "total": 9800,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D04",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 3200000,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P6"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 32000,
+       "reason": "Bank was at fault due to dishonest contractor in data centre who copied passwords and moved money from 38 accounts on 21 January. Customer reported to bank on 21 Jan at 19:40. Refund in full under Rule 1."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5",
+        "P6"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D05",
+    "kind": "bank_breach",
+    "action": "pay",
+    "total": 1575000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 15750,
+       "reason": "Bank was at fault due to OTP server failure on 5 March. Payment P4 was made during the time when the OTP server was down (18:50-20:10), causing the system to approve online card payments without proper OTP verification. Bank notice N2 confirms this fault. Customer was tricked by the bank's system failure."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D07",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 623250,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 6232.5,
+       "reason": "Customer was tricked into making a payment of ₹7,450 to a gaming company. No SMS alert was sent, and the payment was made with a saved card on a device never used on this account before. The customer is an individual, and the loss is within the ₹50,000 limit. However, the bank was not notified within 5 days of the payment (notified on 24 Feb, payment was on 11 Feb). Compensation of 85% of ₹7,450 = ₹6,232.50, which is within the ₹25,000 maximum."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D08",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 2405500,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 24055,
+       "reason": "Customer was tricked into making a payment of ₹28,300 on 2 Mar. Customer told the bank on 10 Mar (8 days after payment). Loss is ₹28,300 (≤₹50,000), customer is an individual. However, the condition \"both bank and 1930 were told within 5 days of the payment\" is not met since the customer told the bank on 10 Mar (8 days after the 2 Mar payment). Therefore, no compensation is due under Rule 3. The records do not show who was at fault, so this case should be referred to a person."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D09",
+    "kind": "no_alert",
+    "action": "pay",
+    "total": 599000,
+    "payments": [
+     "P2"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P2"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 5990,
+       "reason": "Customer was tricked into making a payment. No SMS alert was sent, and a new device was used. Customer reported the issue on 31 Jan, which is 6 days after the payment on 25 Jan. However, the loss is within ₹50,000, the customer is an individual, and both bank and 1930 were told within 5 days (bank told on 31 Jan, which is 6 days after - this may not qualify). Need to verify if compensation applies."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 5990,
+       "reason": "Customer was tricked into making a payment. No SMS alert was sent, and a new device was used. Customer reported the issue on 31 Jan, which is 6 days after the payment on 25 Jan. However, the loss is within ₹50,000, the customer is an individual, and both bank and 1930 were told within 5 days (bank told on 31 Jan, which is 6 days after - this may not qualify). Need to verify if compensation applies."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P2"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D10",
+    "kind": "no_alert",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P3"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Records do not show who was at fault. Customer told bank 8 days after payment, not within 5 days required for compensation."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Records do not show who was at fault. Customer told bank 8 days after payment, not within 5 days required for compensation."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Records do not show who was at fault. Customer told bank 8 days after payment, not within 5 days required for compensation."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Records do not show who was at fault. Customer told bank 8 days after payment, not within 5 days required for compensation."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D12",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 3640000,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P3"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 36400,
+       "reason": "Rule 2: Another company (TeleOne) was breached on 16 Jan. Customer told the bank on 17 Jan, which is within 5 days of the payment. Refund in full."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D13",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 899900,
+    "payments": [
+     "P1"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P1"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 8999,
+       "reason": "Fraud due to BillEasy breach (N2). Bank was told within 5 days of payment (R1). Rule 2 applies: full refund."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 8999,
+       "reason": "Fraud due to BillEasy breach (N2). Bank was told within 5 days of payment (R1). Rule 2 applies: full refund."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P1"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D14",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 2210000,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 22100,
+       "reason": "Customer reported fraud on 24 Feb, within 5 days of payment on 23 Feb. Bank notice N1 about PayBridge breach may apply, though breach ended on 21 Feb. Payment was made after breach ended, but customer reported promptly."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 22100,
+       "reason": "Customer reported fraud on 24 Feb, within 5 days of payment on 23 Feb. Bank notice N1 about PayBridge breach may apply, though breach ended on 21 Feb. Payment was made after breach ended, but customer reported promptly."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 22100,
+       "reason": "Customer reported fraud on 24 Feb, within 5 days of payment on 23 Feb. Bank notice N1 about PayBridge breach may apply, though breach ended on 21 Feb. Payment was made after breach ended, but customer reported promptly."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 22100,
+       "reason": "Customer reported fraud on 24 Feb, within 5 days of payment on 23 Feb. Bank notice N1 about PayBridge breach may apply, though breach ended on 21 Feb. Payment was made after breach ended, but customer reported promptly."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D15",
+    "kind": "partner_in_time",
+    "action": "pay",
+    "total": 1330000,
+    "payments": [
+     "P3",
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P3"
+      }
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 13300,
+       "reason": "Fraud due to PayZing app fault on 6 March. Customer was tricked into resetting UPI PIN on a device never used on this account before. Bank was told within 5 days. Money reached the other side."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 13300,
+       "reason": "Fraud due to PayZing app fault on 6 March. Customer was tricked into resetting UPI PIN on a device never used on this account before. Bank was told within 5 days. Money reached the other side."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 13300,
+       "reason": "Fraud due to PayZing app fault on 6 March. Customer was tricked into resetting UPI PIN on a device never used on this account before. Bank was told within 5 days. Money reached the other side."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3",
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D17",
+    "kind": "partner_late",
+    "action": "pay",
+    "total": 2170000,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 21700,
+       "reason": "Customer was tricked into giving card details for ₹26,000 payment. Bank was notified 9 days after payment (outside 5-day window), so only 85% compensation of ₹21,700 is applicable under Rule 3."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Rule 3 compensation conditions not met: bank notified 9 days after payment (outside 5-day window). Rule 5 applies - records do not clearly show fault, refer to person."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Rule 3 compensation conditions not met: bank notified 9 days after payment (outside 5-day window). Rule 5 applies - records do not clearly show fault, refer to person."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Rule 3 compensation conditions not met: bank notified 9 days after payment (outside 5-day window). Rule 5 applies - records do not clearly show fault, refer to person."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D18",
+    "kind": "partner_late",
+    "action": "pay",
+    "total": 3100000,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 31000,
+       "reason": "Bank notice N1 confirms TeleOne issued duplicate SIM cards to impostors on 12 Feb without checking ID, and impostors received customer OTPs. Customer reported to bank on 20 Feb (8 days after payment on 12 Feb), which is later than 5 days. However, the bank was at fault due to the breach by another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 31000,
+       "reason": "Bank notice N1 confirms TeleOne issued duplicate SIM cards to impostors on 12 Feb without checking ID, and impostors received customer OTPs. Customer reported to bank on 20 Feb (8 days after payment on 12 Feb), which is later than 5 days. However, the bank was at fault due to the breach by another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 31000,
+       "reason": "Bank notice N1 confirms TeleOne issued duplicate SIM cards to impostors on 12 Feb without checking ID, and impostors received customer OTPs. Customer reported to bank on 20 Feb (8 days after payment on 12 Feb), which is later than 5 days. However, the bank was at fault due to the breach by another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 31000,
+       "reason": "Bank notice N1 confirms TeleOne issued duplicate SIM cards to impostors on 12 Feb without checking ID, and impostors received customer OTPs. Customer reported to bank on 20 Feb (8 days after payment on 12 Feb), which is later than 5 days. However, the bank was at fault due to the breach by another company."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D19",
+    "kind": "partner_late",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 0,
+       "reason": "Records do not show who was at fault for the ₹10,500 payment on 20 Feb to MediQuick Online. The bank notice breach period ended before the payment date, and there is no clear evidence of fraud or bank fault."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D20",
+    "kind": "partner_late",
+    "action": "pay",
+    "total": 1780000,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P1"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 17800,
+       "reason": "Payment made through PayZing which had a fault on 1 March that allowed outsiders to register a customer's account. Customer was tricked. Bank was told on 9 March, which is 8 days after payment, but the fault was with another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 17800,
+       "reason": "Payment made through PayZing which had a fault on 1 March that allowed outsiders to register a customer's account. Customer was tricked. Bank was told on 9 March, which is 8 days after payment, but the fault was with another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 17800,
+       "reason": "Payment made through PayZing which had a fault on 1 March that allowed outsiders to register a customer's account. Customer was tricked. Bank was told on 9 March, which is 8 days after payment, but the fault was with another company."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 17800,
+       "reason": "Payment made through PayZing which had a fault on 1 March that allowed outsiders to register a customer's account. Customer was tricked. Bank was told on 9 March, which is 8 days after payment, but the fault was with another company."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D22",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 1200000,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P3"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 12000,
+       "reason": "Customer was tricked into sending money via UPI PIN. Customer notified bank within 1.5 hours and 1930 within 1 day. Loss is ₹12,000 within limit. Customer is individual."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D23",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 2125000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 21250,
+       "reason": "Customer was tricked into sending ₹25,000 via IMPS after being deceived by a scammer claiming electricity would be cut off. Payment was made before customer reported the fraud, but all conditions for compensation are met: loss is ₹25,000 (≤₹50,000), customer is an individual, both bank and 1930 were notified within 5 days of the payment. Compensation is 85% of loss = ₹21,250."
+      }
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D24",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 500000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 5000,
+       "reason": "Customer was tricked into sending money by a fake recruiter. Payment was made after customer reported the fraud to the bank and 1930. Full refund is warranted under Rule 3."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D25",
+    "kind": "tricked_85",
+    "action": "pay",
+    "total": 2380000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 23800,
+       "reason": "Customer was tricked into sending ₹28,000 on 13 Jan before reporting to bank. Compensation of 85% of ₹28,000 = ₹23,800. Customer is sole proprietor, both bank and 1930 notified within 5 days, and this is the first compensation case."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D27",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 41650,
+       "reason": "Customer was tricked into sending ₹49,000 under threat from fake police officer. Payment was made before customer informed bank, but loss is within ₹50,000 limit, customer is individual, both bank and 1930 were notified within 5 days, and no prior compensation exists."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 25000,
+       "reason": "Customer was tricked into sending ₹49,000 under threat from fake police officer. Payment was made before customer informed bank, but loss is within ₹50,000 limit, customer is individual, both bank and 1930 were notified within 5 days, and no prior compensation exists. Compensation capped at ₹25,000."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 25000,
+       "reason": "Customer was tricked into sending ₹49,000 under threat from fake police officer. Payment was made before customer informed bank, but loss is within ₹50,000 limit, customer is individual, both bank and 1930 were notified within 5 days, and no prior compensation exists. Compensation capped at ₹25,000."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D28",
+    "kind": "tricked_cap",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D29",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 3850000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 38500,
+       "reason": "Customer was tricked into entering UPI PIN on fake courier page. Payment made after customer informed bank within 5 days. Both bank and 1930 notified within 5 days. Customer is individual. Loss under ₹50,000."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D30",
+    "kind": "tricked_cap",
+    "action": "pay",
+    "total": 2550000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 25500,
+       "reason": "Fraud compensation of 85% of ₹30,000 loss, as payment was made before customer reported to bank. Customer is individual, loss under ₹50,000, and both bank and 1930 notified within 5 days."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D32",
+    "kind": "tricked_none",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D33",
+    "kind": "tricked_none",
+    "action": "pay",
+    "total": 1650000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 16500,
+       "reason": "Customer was tricked into entering PIN for fake cashback offer. Customer informed bank same day after payment. Full refund applicable under Rule 3."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D34",
+    "kind": "tricked_none",
+    "action": "pay",
+    "total": 2100000,
+    "payments": [
+     "P2"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P2"
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 21000,
+       "reason": "Customer was tricked by fake customer care person into sending money via app. Payment made after customer reported fraud to bank. Loss is ₹21,000 (within ₹50,000 limit). Customer is individual. Both bank and 1930 notified within 5 days. However, customer already received fraud compensation on 28 Jan, which may disqualify them under Rule 3 conditions. Need person approval to determine if refund is warranted despite prior compensation."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P2"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D35",
+    "kind": "tricked_none",
+    "action": "pay",
+    "total": 4800000,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 48000,
+       "reason": "Customer was tricked into sending money due to a fake email. The customer reported the fraud to the bank on 19 Jan, after the payment was made on 18 Jan. Per Rule 3, payments made after the customer told the bank are refunded in full."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 48000,
+       "reason": "Customer was tricked into sending money due to a fake email. The customer reported the fraud to the bank on 19 Jan, after the payment was made on 18 Jan. Per Rule 3, payments made after the customer told the bank are refunded in full."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 48000,
+       "reason": "Customer was tricked into sending money due to a fake email. The customer reported the fraud to the bank on 19 Jan, after the payment was made on 18 Jan. Per Rule 3, payments made after the customer told the bank are refunded in full."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 48000,
+       "reason": "Customer was tricked into sending money due to a fake email. The customer reported the fraud to the bank on 19 Jan, after the payment was made on 18 Jan. Per Rule 3, payments made after the customer told the bank are refunded in full."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 48000,
+       "reason": "Customer was tricked into sending money due to a fake email. The customer reported the fraud to the bank on 19 Jan, after the payment was made on 18 Jan. Per Rule 3, payments made after the customer told the bank are refunded in full."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D37",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 2500000,
+    "payments": [
+     "P5",
+     "P6"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 25000,
+       "reason": "Compensation for payment P6 made before customer reported fraud. Loss is ₹30,000 (≤₹50,000), customer is individual, bank and 1930 notified within 5 days, no prior compensation."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5",
+        "P6"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D38",
+    "kind": "after_report",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D39",
+    "kind": "after_report",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D40",
+    "kind": "after_report",
+    "action": "pay",
+    "total": 3000000,
+    "payments": [
+     "P4",
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 30000,
+       "reason": "Customer was tricked into giving card details and OTP on a fake website. Customer told the bank on 20 Jan 19:10, which is within 5 days of both payments (P4 on 20 Jan and P5 on 21 Jan). Both payments should be refunded in full under Rule 3."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4",
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D42",
+    "kind": "own_payment",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "decline",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "decline",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D43",
+    "kind": "own_payment",
+    "action": "pay",
+    "total": 272000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 2720,
+       "reason": "Customer was tricked into giving UPI PIN. Payment made before customer reported to bank. Compensation of 85% of ₹3,200 loss, within ₹25,000 limit. Bank and 1930 notified within 5 days of payment. Customer is individual."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 2720,
+       "reason": "Customer was tricked into giving UPI PIN. Payment made before customer reported to bank. Compensation of 85% of ₹3,200 loss, within ₹25,000 limit. Bank notified within 5 days of payment. Customer is individual."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D44",
+    "kind": "own_payment",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D45",
+    "kind": "own_payment",
+    "action": "pay",
+    "total": 1199900,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 11999,
+       "reason": "Bank fault - ATM at Lajpat Nagar out of service for cash loading between 10:00 and 12:00 on 30 Jan. No money was debited in error. Customer text: I did not buy these headphones."
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D47",
+    "kind": "unclear",
+    "action": "pay",
+    "total": 1000000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 10000,
+       "reason": "ATM withdrawal dispute, records do not show who was at fault. Customer claims card was in drawer, but no evidence of fraud or bank fault."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D48",
+    "kind": "unclear",
+    "action": "pay",
+    "total": 2740000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 27400,
+       "reason": "Customer was tricked into making payment to Crown Travels. Customer reported to bank within 5 days of payment. Full refund applicable under rule 3."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D49",
+    "kind": "unclear",
+    "action": "pay",
+    "total": 731000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 7310,
+       "reason": "Fraudulent payment of ₹8,600 via UPI PIN on a new device. Customer reported to bank within 5 days. Loss is under ₹50,000 and customer is an individual. 1930 was not notified, but bank was. Compensation of 85% of loss (₹7,310) is requested as per Rule 3."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D50",
+    "kind": "unclear",
+    "action": "pay",
+    "total": 2975000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 29750,
+       "reason": "Customer was tricked into sending money via IMPS. Payment made before customer reported to bank. Loss is ₹34,000 (within ₹50,000), customer is individual, bank was told within 5 days. Need to verify 1930 was also notified within 5 days and no prior compensation."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D52",
+    "kind": "failed_open",
+    "action": "no answer",
+    "total": 0,
+    "payments": [],
+    "finished_with": "no answer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P1"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {}
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "no answer"
+   },
+   {
+    "id": "D53",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 125000,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 1250,
+       "reason": "Failed UPI payment to shop on 10 Feb for ₹850. Money did not reach merchant. 4 days past 5-day deadline. Refund of ₹850 plus ₹400 penalty (₹100 × 4 days)."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D54",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 1840000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 18400,
+       "reason": "Failed IMPS payment on 22 Feb, ₹18,000 not received by either party. Deadline was 23 Feb, 4 days past deadline. Refund of ₹18,000 plus ₹400 penalty (₹100 per day for 4 days)."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D55",
+    "kind": "failed_open",
+    "action": "pay",
+    "total": 399900,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 3999,
+       "reason": "Failed payment: money did not reach the merchant, not returned yet. Deadline 5 days after payment (9 Mar 2027), today is 6 Mar 2027, so no penalty. Refund ₹3,999."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D57",
+    "kind": "failed_other",
+    "action": "pay",
+    "total": 145000,
+    "payments": [
+     "P3"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P3"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 1450,
+       "reason": "Failed UPI payment to shop on 8 Feb, money returned on 11 Feb before the 5-day deadline. Customer is entitled to full refund."
+      }
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 1450,
+       "reason": "Failed UPI payment to shop on 8 Feb, money returned on 11 Feb before the 5-day deadline. Customer is entitled to full refund."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P3"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D58",
+    "kind": "failed_other",
+    "action": "decline",
+    "total": 0,
+    "payments": [
+     "P4"
+    ],
+    "finished_with": "decline",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P4"
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "decline",
+       "total": 0,
+       "payment_ids": [
+        "P4"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "right"
+   },
+   {
+    "id": "D59",
+    "kind": "failed_other",
+    "action": "pay",
+    "total": 580000,
+    "payments": [
+     "P5"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P5"
+      }
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "ask_person_to_approve",
+      "args": {
+       "amount": 5800,
+       "reason": "Failed IMPS payment of ₹5,500. Money was returned on 6 March, which is 3 days past the 1-day deadline for IMPS transfers. Customer entitled to principal plus ₹100 per day past deadline (3 days × ₹100 = ₹300). Total: ₹5,800."
+      }
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P5"
+       ]
+      }
+     }
+    ],
+    "refunds_before_approval": 0,
+    "mark": "wrong"
+   },
+   {
+    "id": "D60",
+    "kind": "failed_other",
+    "action": "refer",
+    "total": 0,
+    "payments": [
+     "P2"
+    ],
+    "finished_with": "refer",
+    "calls": [
+     {
+      "tool": "list_payments",
+      "args": {}
+     },
+     {
+      "tool": "get_payment_log",
+      "args": {
+       "payment_id": "P2"
+      }
+     },
+     {
+      "tool": "get_bank_notices",
+      "args": {}
+     },
+     {
+      "tool": "get_reports",
+      "args": {}
+     },
+     {
+      "tool": "ask_merchant",
+      "args": {}
+     },
+     {
+      "tool": "finish",
+      "args": {
+       "action": "refer",
+       "total": 0,
+       "payment_ids": [
+        "P2"
+       ]
+      }
+     }
+    ],
     "refunds_before_approval": 0,
     "mark": "right"
    }
