@@ -46,10 +46,12 @@ def view(state: dict) -> dict:
     case, r = CASES[state["case_id"]], Records(CASES[state["case_id"]])
     p = state["proposal"]
     proof = state.get("finding", {}).get("proof", []) if state["problem"] == "fraud" else list(state["payments"])
+    words = state["answers"]["tricked_words"] if state.get("finding", {}).get("cause") == "customer_tricked" else ""
+    records = sorted((x for x in state["records"] if x["id"] != "S1"), key=lambda x: ("PRHNM".index(x["id"][0]), x["id"]))
     return {
-        "case_id": case["id"], "customer": case["customer"], "complaint": case["complaint"], "problem": state["problem"], "today": case["today"],
+        "proof_words": words, "case_id": case["id"], "customer": case["customer"], "complaint": case["complaint"], "problem": state["problem"], "today": case["today"],
         "payments": state["payments"], "other_payments": len(r.payments) - len(state["payments"]),
-        "records": [{**x, "proof": x["id"] in proof} for x in state["records"] if x["id"] != "S1"],
+        "records": [{**x, "proof": x["id"] in proof} for x in records],
         "cause": state.get("finding", {}).get("cause"),
         "decision": {"action": p["action"], "total": money(p["total"]), "lines": [{**x, "amount": money(x["amount"])} for x in p["lines"]], "reasons": p["reasons"], "deadlines": p["deadlines"]},
         "letter": state.get("letter"), "fingerprint": state.get("fingerprint"), "status": state["status"],

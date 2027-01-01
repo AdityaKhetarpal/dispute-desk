@@ -42,6 +42,7 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .sheet h3:not(:first-child) { margin-top: 28px; }
 .says { font-size: 20px; line-height: 1.45; }
 .says::before { content: "“"; } .says::after { content: "”"; }
+mark { background: var(--pad-tint); color: var(--pad-dark); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 3px; margin: 0 -3px; }
 .rec { list-style: none; margin: 0; padding: 0; }
 .rec li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16.5px; color: var(--soft); }
 .rec li.proof { color: var(--ink); background: var(--pad-tint); padding: 11px 14px; margin: 0 -14px; border-top-color: transparent; border-radius: 5px; }
@@ -51,8 +52,10 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .letter { white-space: pre-line; }
 
 .book { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: #fff; border: 1.5px solid var(--line); }
+.right > .book { margin: 0; }
 .book caption { text-align: left; font-size: 22px; font-weight: 650; padding-bottom: 10px; }
 .book td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.book td:first-child { white-space: nowrap; }
 .book td:last-child { text-align: right; white-space: nowrap; font-weight: 650; }
 .book .in td { color: var(--pad-dark); background: var(--pad-tint); }
 .sum { font-size: clamp(44px, 5.4vw, 72px); font-weight: 700; font-stretch: 82%; line-height: 1; letter-spacing: -.02em; margin-top: 26px; }

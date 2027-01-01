@@ -48,16 +48,21 @@ def compensation(gross: int, recovered: int = 0) -> int:
     return min(int((Decimal(net) * 85 / 100).quantize(Decimal(1), ROUND_HALF_UP)), COMPENSATION_CAP)
 
 
-def _line(txn: str | None, amount: int, rule: str, why: str) -> dict:
-    return {"txn": txn, "amount": amount, "rule": rule, "why": why}
+def _line(txn: str | None, amount: int, rule: str, why: str, tell: str) -> dict:
+    """``why`` is for the person who approves, ``tell`` is the same thing said to the customer."""
+    return {"txn": txn, "amount": amount, "rule": rule, "why": why, "tell": tell}
 
 
-def _result(action: str, lines: list[dict], reasons: list[str] = ()) -> dict:
+def _no(why: str, tell: str = "") -> dict:
+    return {"why": why, "tell": tell}
+
+
+def _result(action: str, lines: list[dict], reasons: list[dict] = ()) -> dict:
     return {"action": action, "total": sum(x["amount"] for x in lines), "lines": lines, "reasons": list(reasons)}
 
 
-def refer(*reasons: str) -> dict:
-    return _result("refer", [], reasons)
+def refer(why: str) -> dict:
+    return _result("refer", [], [_no(why)])
 
 
 def _in_time(txns: list[dict], day: date | None) -> bool:
@@ -77,43 +82,53 @@ def fraud(cause: str, txns: list[dict], *, told_bank: dict | None, told_1930: da
     bank_day = told_bank["date"] if told_bank else None
 
     if cause == "bank_fault":
-        return _result("pay", [_line(t["id"], t["amount"], "76L", "The bank was at fault, so the customer pays nothing, whenever they reported it.") for t in txns])
+        return _result("pay", [_line(t["id"], t["amount"], "76L", "The bank was at fault, so the customer pays nothing, whenever they reported it.",
+                                     "The fault was ours, so you do not bear any of this loss.") for t in txns])
 
     if cause == "customer_made_it":
-        return _result("decline", [], ["The records show the customer made this payment, so it is not fraud (76S: the customer must be told why)."])
+        return _result("decline", [], [_no("The records show the customer made this payment, so it is not fraud. The customer must be told why (76S).",
+                                        "The merchant's records show that this payment was made by you.")])
 
     if cause == "partner_breach":
         if _in_time(txns, bank_day):
-            return _result("pay", [_line(t["id"], t["amount"], "76M", "Another company was breached and the customer told the bank within 5 days.") for t in txns])
+            return _result("pay", [_line(t["id"], t["amount"], "76M", "Another company was breached and the customer told the bank within 5 days.",
+                                         "Another company's systems were breached and you told us in time, so you do not bear any of this loss.") for t in txns])
         return refer("Another company was breached, but the bank was told after 5 days. RBI leaves this to the bank's own policy (76M).")
 
     if cause == "customer_tricked":
         reported = (told_bank["date"], told_bank["time"]) if told_bank else None
         after = [t for t in txns if reported and (t["date"], t["time"]) > reported]
         before = [t for t in txns if t not in after]
-        lines = [_line(t["id"], t["amount"], "76O", "The money left after the customer had already told the bank.") for t in after]
+        lines = [_line(t["id"], t["amount"], "76O", "The money left after the customer had already told the bank.",
+                       f"{money(t['amount'])} left your account after you told us about the fraud, so that loss is ours.") for t in after]
         reasons = []
         if before:
             gross = sum(t["amount"] for t in before)
             if not individual:
-                reasons.append("The account belongs to a company. Compensation is only for individuals and sole proprietors.")
+                reasons.append(_no("The account belongs to a company. Compensation is only for individuals and sole proprietors.",
+                                   "Fraud compensation is only for individuals and sole proprietors, and this account belongs to a company."))
             if gross > LOSS_LIMIT:
-                reasons.append(f"The loss of {money(gross)} is above the {money(LOSS_LIMIT)} limit for compensation.")
+                reasons.append(_no(f"The loss of {money(gross)} is above the {money(LOSS_LIMIT)} limit for compensation.",
+                                   f"Fraud compensation covers losses up to {money(LOSS_LIMIT)}, and this loss was {money(gross)}."))
             if not _in_time(before, bank_day):
-                reasons.append("The bank was not told within 5 days of the payment.")
+                reasons.append(_no("The bank was not told within 5 days of the payment.",
+                                   "Fraud compensation needs a report to the bank within 5 days of the payment."))
             if not _in_time(before, told_1930):
-                reasons.append("The fraud was not reported to 1930 or the cybercrime portal within 5 days of the payment.")
+                reasons.append(_no("The fraud was not reported to 1930 or the cybercrime portal within 5 days of the payment.",
+                                   "Fraud compensation needs a report to 1930 or the cybercrime portal within 5 days of the payment."))
             if past_compensation:
-                reasons.append("The customer has already had this compensation, which is paid once in a lifetime.")
+                reasons.append(_no("The customer has already had this compensation, which is paid once in a lifetime.",
+                                   "Fraud compensation can be paid once in a lifetime, and you have already received it."))
             if any(t["date"] > COMPENSATION_END for t in before):
-                reasons.append("The compensation scheme covers payments made in 2027 only.")
+                reasons.append(_no("The compensation scheme covers payments made in 2027 only.", "The fraud compensation scheme covers payments made in 2027 only."))
             if not reasons:
                 amount = compensation(gross, recovered)
                 how = "the ₹25,000 maximum" if amount == COMPENSATION_CAP else f"85% of the {money(max(gross - recovered, 0))} lost"
                 if amount:
-                    lines.append(_line(before[0]["id"] if len(before) == 1 else None, amount, "76T", f"Compensation for a customer who was tricked: {how}."))
+                    lines.append(_line(before[0]["id"] if len(before) == 1 else None, amount, "76T", f"Compensation for a customer who was tricked: {how}.",
+                                       f"{money(amount)} is fraud compensation: {how}. It can be paid once in a lifetime."))
                 else:
-                    reasons.append("The money has already been recovered.")
+                    reasons.append(_no("The money has already been recovered.", "Your money has already been recovered."))
         return _result("pay" if lines else "decline", lines, reasons)
 
     return refer("The records do not show who was at fault. The bank has to prove a customer was at fault (76K), so a person must look.")
@@ -124,7 +139,8 @@ def failed_payment(txn: dict, today: date) -> dict:
     if txn["date"] < START:
         return refer("The payment was made before 1 January 2027.")
     if txn["credited"]:
-        return _result("decline", [], ["The money reached the other side, so the payment did not fail."])
+        return _result("decline", [], [_no("The money reached the other side, so the payment did not fail.",
+                                        f"Our records show that your {money(txn['amount'])} reached {txn['to']}, so the payment did not fail.")])
     days = REVERSAL_DAYS[txn["channel"]]
     if days is None:
         return refer("The payment failed, but RBI's table gives no deadline or compensation for online card payments.")
@@ -132,12 +148,15 @@ def failed_payment(txn: dict, today: date) -> dict:
     late = max((min(txn["reversed"] or today, today) - due).days, 0)
     lines = []
     if not txn["reversed"]:
-        lines.append(_line(txn["id"], txn["amount"], "Table 1", "The payment failed and the money has not come back."))
+        lines.append(_line(txn["id"], txn["amount"], "Table 1", "The payment failed and the money has not come back.",
+                           f"{money(txn['amount'])} is the payment that did not go through."))
     if late:
-        lines.append(_line(txn["id"], late * DELAY_PER_DAY, "Table 1", f"₹100 a day for {late} day{'s' if late > 1 else ''} past the {days}-day deadline."))
+        lines.append(_line(txn["id"], late * DELAY_PER_DAY, "Table 1", f"₹100 a day for {late} day{'s' if late > 1 else ''} past the {days}-day deadline.",
+                           f"{money(late * DELAY_PER_DAY)} is for our delay of {late} day{'s' if late > 1 else ''}, at ₹100 a day."))
     if lines:
         return _result("pay", lines)
-    return _result("decline", [], [f"The money came back on {txn['reversed']:%-d %B}, inside the {days}-day deadline, so nothing more is due."])
+    return _result("decline", [], [_no(f"The money came back on {txn['reversed']:%-d %B}, inside the {days}-day deadline, so nothing more is due.",
+                                    f"Your money came back on {txn['reversed']:%-d %B}. That is inside the {days}-day deadline, so no payment for delay is due.")])
 
 
 def deadlines(problem: str, opened: date, credit_card: bool, told_bank: date | None) -> list[dict]:
@@ -148,3 +167,14 @@ def deadlines(problem: str, opened: date, credit_card: bool, told_bank: date | N
     if credit_card and told_bank:
         out.insert(0, {"what": "Put a temporary credit on the card", "by": told_bank + timedelta(days=5), "rule": "76R"})
     return out
+
+
+def letter(name: str, proposal: dict, disputed: list[dict]) -> str:
+    """The letter to the customer. Written by code: when a model wrote it, the amounts were right but the meaning often was not."""
+    what = " and ".join(f"{money(t['amount'])} to {t['to']}" for t in disputed)
+    said = list(dict.fromkeys(x["tell"] for x in [*proposal["lines"], *proposal["reasons"]]))  # the same reason is given once
+    if proposal["action"] == "pay":
+        opening = f"We have decided your dispute about {what}. We will pay {money(proposal['total'])} into your account."
+    else:
+        opening = f"We have looked into your dispute about {what}. We cannot refund it."
+    return f"Dear {name},\n\n{opening} {' '.join(said)}\n\nIf you do not agree, reply to this letter and we will review it."

@@ -9,7 +9,7 @@ D = date
 
 
 def txn(amount=20000, day=D(2027, 1, 10), time="12:00", id="P1", **k):
-    return {"id": id, "amount": paise(amount), "date": day, "time": time, **k}
+    return {"id": id, "amount": paise(amount), "date": day, "time": time, "to": "Shop", **k}
 
 
 def tricked(txns, told=D(2027, 1, 10), at="13:00", told_1930=D(2027, 1, 10), individual=True, past=False, recovered=0):

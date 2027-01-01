@@ -29,7 +29,7 @@ def run_desk(case: dict, cases: dict, chat: Chat) -> dict:
     s = build(cases, chat, ledger, InMemorySaver()).invoke({"case_id": case["id"]}, {"configurable": {"thread_id": case["id"]}})
     p = s["proposal"]
     return {"id": case["id"], "kind": case["kind"], "action": p["action"], "total": p["total"], "payments": s["payments"], "problem": s["problem"],
-            "cause": s.get("finding", {}).get("cause"), "tries": s["tries"], "answers": s.get("answers"), "objection": s.get("finding", {}).get("objection", ""), "letter_by": s.get("letter_by"),
+            "cause": s.get("finding", {}).get("cause"), "tries": s["tries"], "answers": s.get("answers"), "objection": s.get("finding", {}).get("objection", ""),
             "refunds_before_approval": len(ledger.entries), "mark": mark(case["gold"], p["action"], p["total"])}
 
 

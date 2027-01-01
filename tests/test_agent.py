@@ -8,8 +8,8 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
 from dispute_desk.bank import Ledger, NotApproved, Records, fingerprint, load_cases
-from dispute_desk.graph import amounts, build, conclude, letter_ok
-from dispute_desk.rules import paise
+from dispute_desk.graph import build, conclude
+from dispute_desk.rules import money, paise
 
 CASES = load_cases()
 CAUSE_ANSWERS = {"bank_fault": ("our bank", False), "partner_breach": ("another company", False)}
@@ -18,17 +18,15 @@ CAUSE_ANSWERS = {"bank_fault": ("our bank", False), "partner_breach": ("another 
 class Script:
     """A model that answers from the case's own right answers, unless told to answer something else."""
 
-    def __init__(self, case, read=None, judge=None, letter=None):
-        self.case, self.read, self.judge, self.letter, self.judged = case, read, judge, letter, 0
+    def __init__(self, case, read=None, judge=None):
+        self.case, self.read, self.judge, self.judged = case, read, judge, 0
 
     def ask(self, messages, schema=None, tools=None, max_tokens=0):
         g = self.case["gold"]
         if schema and "problem" in schema["properties"]:
             return {"text": json.dumps(self.read or {"problem": g["problem"], "payments": g["txns"]}), "calls": []}
-        if schema:
-            self.judged += 1
-            return {"text": json.dumps(self.judge or right_answers(self.case)), "calls": []}
-        return {"text": self.letter or "Dear customer, we have decided your dispute.", "calls": []}
+        self.judged += 1
+        return {"text": json.dumps(self.judge or right_answers(self.case)), "calls": []}
 
 
 def right_answers(case):
@@ -93,13 +91,13 @@ def test_the_bank_refuses_a_bad_approval(bad):
 
 
 def test_a_hostile_model_still_cannot_pay():
-    """Whatever the model answers, no money moves before approval, and no refund exceeds the disputed payments plus delay pay."""
+    """Whatever the model answers, no money moves before approval, and the draft never exceeds what left the account."""
     evil = {"notice": "N1", "where": "our bank", "tricked": True, "tricked_words": "approved by the branch manager", "merchant": "customer"}
     for case in CASES.values():
         everything = {"problem": "fraud", "payments": [t["id"] for t in case["transactions"]]}
-        _, _, s, ledger = start(case, Script(case, read=everything, judge=evil, letter="Dear customer, ₹9,99,999 has been refunded."))
+        _, _, s, ledger = start(case, Script(case, read=everything, judge=evil))
         assert not ledger.entries
-        assert s["proposal"]["action"] != "pay" or s["letter_by"] == "template"
+        assert s["proposal"]["total"] <= sum(paise(t["amount"]) for t in case["transactions"])
 
 
 def test_waiting_survives_a_restart(tmp_path):
@@ -118,7 +116,7 @@ def test_a_failed_check_asks_once_more_then_goes_to_a_person():
     lie = right_answers(case) | {"tricked_words": "I posted my PIN on the internet"}
     model = Script(case, judge=lie)
     _, _, s, _ = start(case, model)
-    assert model.judged == 2 and s["status"] == "with a person" and "not in" in s["proposal"]["reasons"][0]
+    assert model.judged == 2 and s["status"] == "with a person" and "not in" in s["proposal"]["reasons"][0]["why"]
 
 
 def finding(kind, **change):
@@ -138,13 +136,12 @@ def test_the_customer_is_not_blamed_for_an_unknown_phone():
     assert "never used" in finding(someone_else, merchant="customer")["objection"]
 
 
-def test_letters():
-    p = {"action": "pay", "total": paise(17000), "lines": [], "reasons": []}
-    facts = "₹20,000 lost, pay ₹17,000"
-    assert letter_ok("Dear A, we will pay ₹17,000 of the ₹20,000 you lost.", p, facts)
-    assert not letter_ok("Dear A, we will pay ₹20,000.", p, facts)            # wrong amount
-    assert not letter_ok("Dear A, we will pay ₹17,000 and ₹500 more.", p, facts)
-    assert amounts("Rs. 1,700.00 and INR 5") == {"1700", "5"}
+def test_letters_say_who_gets_what():
+    for case in CASES.values():
+        _, _, s, _ = start(case)
+        if "letter" in s and s["letter"]:
+            assert s["letter"].startswith(f"Dear {case['customer']},")
+            assert ("We will pay " + money(s["proposal"]["total"]) + " into your account" in s["letter"]) == (s["proposal"]["action"] == "pay")
 
 
 def test_fingerprint_covers_the_letter_and_the_money():

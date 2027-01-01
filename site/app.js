@@ -13,6 +13,13 @@ const CAUSE = {
   bank_fault: "The bank was at fault", partner_breach: "Another company was breached", customer_tricked: "The customer was tricked",
   customer_made_it: "The customer made this payment", unclear: "The records do not show who was at fault",
 };
+// Mark the customer's words that the agent relied on
+const marked = (text, words) => {
+  const i = words ? text.toLowerCase().indexOf(words.toLowerCase().replace(/[.!?…]+$/, "")) : -1;
+  if (i < 0) return [text];
+  const n = words.replace(/[.!?…]+$/, "").length;
+  return [text.slice(0, i), el("mark", { textContent: text.slice(i, i + n) }), text.slice(i + n)];
+};
 const date = (iso) => new Date(iso + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long" });
 
 async function call(path, body) {
@@ -41,14 +48,14 @@ function passbook(c) {
 function draw(c, note) {
   const d = c.decision, done = c.status !== "waiting for approval" && c.status !== "with a person";
   const left = el("div", { className: "left" },
-    el("h3", { textContent: "The complaint" }), el("p", { className: "says", textContent: c.complaint }),
+    el("h3", { textContent: "The complaint" }), el("p", { className: "says" }, ...marked(c.complaint, c.proof_words)),
     el("h3", { textContent: "What the agent found" }),
     el("ul", { className: "rec" }, ...c.records.map((r) => el("li", { className: r.proof ? "proof" : "" },
       el("strong", {}, SOURCE[r.source], r.proof ? el("span", { className: "tagp", textContent: " (the proof)" }) : ""), r.text))),
     c.letter && el("h3", { textContent: "The letter it wrote" }), c.letter && el("p", { className: "letter", textContent: c.letter }));
 
   const title = d.action === "pay" ? ["sum", `Pay ${d.total}`] : d.action === "decline" ? ["sum words", "No refund"] : ["sum words", "The agent will not decide this one"];
-  const why = [...d.lines.map((l) => (d.lines.length > 1 ? `${l.amount}: ` : "") + l.why), ...d.reasons];
+  const why = [...d.lines.map((l) => (d.lines.length > 1 ? `${l.amount}: ` : "") + l.why), ...d.reasons.map((r) => r.why)];
   const right = el("div", { className: "right" }, passbook(c),
     el("p", { className: title[0], textContent: title[1] }),
     el("ul", { className: "why" }, c.cause && c.cause !== "unclear" && el("li", {}, el("strong", { textContent: CAUSE[c.cause] + "." })), ...why.map((w) => el("li", { textContent: w }))),
