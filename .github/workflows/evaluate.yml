@@ -20,7 +20,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           ids = [c["id"] for c in json.load(open("data/cases.json")) if c["split"] == os.environ["SPLIT"]]
-          print("shards=" + json.dumps([",".join(ids[i::max(len(ids) // 3, 1)]) for i in range(max(len(ids) // 3, 1))]))
+          print("shards=" + json.dumps([",".join(ids[i::max(len(ids) // 2, 1)]) for i in range(max(len(ids) // 2, 1))]))
           PY
   run:
     needs: plan

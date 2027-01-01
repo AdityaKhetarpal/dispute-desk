@@ -58,6 +58,8 @@ class Chat:
         extra = {} if "api.openai.com" in self.url else {"chat_template_kwargs": {"enable_thinking": False}}
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         r = httpx.post(f"{self.url.rstrip('/')}/chat/completions", json={"model": self.model, **body, **extra}, headers=headers, timeout=900)
+        if r.status_code == 500 and "pars" in r.text.lower():  # the model wrote a tool call that cannot be read
+            return {"text": "", "calls": []}
         r.raise_for_status()
         m = r.json()["choices"][0]["message"]
         calls = [{"name": c["function"]["name"], "arguments": c["function"]["arguments"], "id": c.get("id") or f"c{i}"} for i, c in enumerate(m.get("tool_calls") or [])]

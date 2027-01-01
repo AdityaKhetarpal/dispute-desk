@@ -14,7 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from .bank import Records
 from .llm import Chat
 
-MAX_STEPS = 12
+MAX_STEPS = 14
 PROMPT = """You work on bank disputes. Look up the records, apply the rules, and decide what the customer gets. Today is {today}. The customer, {name}, is {holder}.
 
 Rules for fraud (all days are calendar days):
@@ -85,6 +85,7 @@ def run(case: dict, chat: Chat) -> dict:
 
     def think(s: State) -> dict:
         reply = chat.ask(s["messages"], tools=TOOLS, max_tokens=500)
+        reply = {**reply, "calls": [{**c, "id": f"s{s['steps']}c{i}"} for i, c in enumerate(reply["calls"])]}  # random ids would change every request
         msg = {"role": "assistant", "content": reply["text"]}
         if reply["calls"]:
             msg["tool_calls"] = [{"id": c["id"], "type": "function", "function": {"name": c["name"], "arguments": c["arguments"]}} for c in reply["calls"]]
