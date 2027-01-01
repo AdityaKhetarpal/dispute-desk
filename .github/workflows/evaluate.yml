@@ -1,0 +1,72 @@
+name: Evaluate
+# Runs both agents on a free model, split over many free runners, and saves every reply on the branch "replies".
+on:
+  workflow_dispatch:
+    inputs:
+      model: { type: choice, options: [Qwen3.5-4B, Qwen3-4B], default: Qwen3.5-4B }
+      split: { type: choice, options: [dev, test], default: dev }
+      agent: { type: choice, options: [both, desk, free], default: both }
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { shards: "${{ steps.s.outputs.shards }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - id: s
+        env: { SPLIT: "${{ inputs.split }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ids = [c["id"] for c in json.load(open("data/cases.json")) if c["split"] == os.environ["SPLIT"]]
+          print("shards=" + json.dumps([",".join(ids[i::max(len(ids) // 3, 1)]) for i in range(max(len(ids) // 3, 1))]))
+          PY
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { cases: "${{ fromJson(needs.plan.outputs.shards) }}" }
+    env:
+      MODEL: ${{ inputs.model }}
+      AGENT: ${{ inputs.agent }}
+      CASES: ${{ matrix.cases }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -q .
+      - name: Start the model
+        run: |
+          case "$MODEL" in
+            Qwen3.5-4B) scripts/serve_model.sh https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4 ;;
+            Qwen3-4B) scripts/serve_model.sh https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5 ;;
+          esac
+      - name: Run the agents
+        env: { DISPUTE_MODEL_URL: "http://127.0.0.1:8099/v1", DISPUTE_MODEL: "${{ inputs.model }}" }
+        run: python -m dispute_desk.evaluate --only "$CASES" --agent "$AGENT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: "replies-${{ strategy.job-index }}", path: "data/replies-*.jsonl", if-no-files-found: ignore }
+  save:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: "replies-*", path: got }
+      - name: Push the replies to their own branch
+        env: { MODEL: "${{ inputs.model }}" }
+        run: |
+          cat got/*/replies-*.jsonl data/replies-"$MODEL".jsonl 2>/dev/null | sort -u > /tmp/all.jsonl
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin replies; then git checkout -f -B replies FETCH_HEAD; else git checkout -f --orphan replies && git rm -rqf .; fi
+          if [ -f "replies-$MODEL.jsonl" ]; then cat "replies-$MODEL.jsonl" >> /tmp/all.jsonl; fi
+          sort -u /tmp/all.jsonl > "replies-$MODEL.jsonl"
+          git add "replies-$MODEL.jsonl"
+          git commit -qm "Save replies from $MODEL" || exit 0
+          git push origin replies
