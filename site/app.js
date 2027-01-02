@@ -21,12 +21,17 @@ const marked = (text, words) => {
   return [text.slice(0, i), el("mark", { textContent: text.slice(i, i + n) }), text.slice(i + n)];
 };
 const MAIN = "the words the agent relied on";
+// Plainer words for the page. The model reads the original text, so the saved replies depend on it.
+const plain = (t) => t.replace("Money did NOT reach the other side. Not returned yet.", "The money did not arrive and has not come back.")
+  .replace("Money did NOT reach the other side.", "The money did not arrive.").replace("Money reached the other side.", / by ATM to /.test(t) ? "The ATM gave the cash." : "The money arrived.").replace(" by ATM to ATM ", " in cash from the ATM at ");
 const date = (iso) => new Date(iso + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long" });
 
+const TRY_AGAIN = "The server did not answer. Try again: a refund is never paid twice.";
 async function call(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) })
+    .catch(() => { throw new Error(TRY_AGAIN); });
   const out = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(typeof out.detail === "string" ? out.detail : "The server did not answer. Please try again.");
+  if (!r.ok) throw new Error(typeof out.detail === "string" ? out.detail : TRY_AGAIN);
   return out;
 }
 
@@ -56,7 +61,7 @@ function draw(c, note) {
   const left = el("div", { className: "left rest" },
     el("h3", { textContent: "What the agent found" }),
     el("ul", { className: "rec" }, ...c.records.map((r) => el("li", { className: r.proof ? "proof" : "" },
-      el("strong", {}, SOURCE[r.source], r.proof ? el("span", { className: "tagp", textContent: " (the proof)" }) : ""), ...(inComplaint ? [r.text] : marked(r.text, c.proof_words))))),
+      el("strong", {}, SOURCE[r.source], r.proof ? el("span", { className: "tagp", textContent: " (the proof)" }) : ""), ...(inComplaint ? [plain(r.text)] : marked(plain(r.text), c.proof_words))))),
     c.letter && el("h3", { textContent: done ? "The letter" : "The letter, ready to send" }), c.letter && el("p", { className: "letter", textContent: c.letter }));
 
   const title = d.action === "pay" ? ["sum", `Pay ${d.total}`] : d.action === "decline" ? ["sum words", "No refund"] : ["sum words", "A person must decide this"];
@@ -67,8 +72,8 @@ function draw(c, note) {
     d.deadlines.length > 0 && el("p", { className: "due", textContent: d.deadlines.map((x) => `${x.what} by ${date(x.by)}.`).join(" ") }));
 
   if (c.status === "waiting for approval") {
-    const yes = el("button", { type: "button", textContent: d.action === "pay" ? "Approve and pay" : "Approve and send the letter" });
-    const no = el("button", { type: "button", className: "no", textContent: "Send back" });
+    const yes = el("button", { type: "button", textContent: d.action === "pay" ? `Approve and pay ${d.total}` : "Approve and send the letter" });
+    const no = el("button", { type: "button", className: "no", textContent: "Reject" });
     yes.onclick = () => answer("approve", [yes, no]);
     no.onclick = () => answer("reject", [yes, no]);
     right.append(el("div", { className: "act" }, yes, no));
@@ -78,8 +83,8 @@ function draw(c, note) {
     const paid = Boolean(c.refund), back = c.status.startsWith("sent back");
     const again = el("button", { type: "button", className: "link", textContent: "Start this case again" });
     again.onclick = () => { open(c.case_id); sheet.querySelector(".act button").focus(); };
-    right.append(el("div", {}, el("p", { className: "stamp" + (back ? " back" : ""), textContent: back ? "Sent back" : "Approved", tabIndex: -1 })),
-      el("p", { className: "after", textContent: back ? "Nothing was paid and no letter was sent." : paid ? `${c.refund.amount} is in the account. The letter is on its way.` : "The letter is on its way. No money moved." }), again);
+    right.append(el("div", {}, el("p", { className: "stamp" + (back ? " back" : ""), textContent: back ? "Rejected" : "Approved", tabIndex: -1 })),
+      el("p", { className: "after", textContent: back ? "Nothing was paid, and no letter was sent." : paid ? `${c.refund.amount} was paid into the account, and the letter was sent.` : "The letter was sent. No money was paid." }), again);
   }
   if (note) right.append(el("p", { className: "err", role: "alert", textContent: note }));
   sheet.replaceChildren(top, el("div", { className: "right" }, right), left);
@@ -88,6 +93,7 @@ function draw(c, note) {
 async function answer(decision, buttons) {
   const shown = current;
   buttons.forEach((b) => (b.disabled = true));
+  buttons[decision === "approve" ? 0 : 1].textContent = "Working…";
   try {
     opening ??= call(`/api/cases/${shown.case_id}/open`);
     const live = await opening;

@@ -74,7 +74,7 @@ def _open(case_id: str, thread: str):
     try:
         graph.invoke({"case_id": case_id}, cfg)
     except MissingReply as e:
-        raise HTTPException(503, str(e)) from e
+        raise HTTPException(503, "The agent cannot work on this case right now. Nothing was paid.") from e
     return graph, cfg
 
 
@@ -94,7 +94,7 @@ def open_case(case_id: str) -> dict:
 @app.post("/api/threads/{thread}/answer")
 def answer(thread: str, a: Answer) -> dict:
     if not re.fullmatch(r"[0-9a-f]{32}", thread):
-        raise HTTPException(404, "There is no such thread.")
+        raise HTTPException(404, "This case is no longer open. Pick it again.")
     with LOCK:
         graph, cfg = _graph(thread)
         state = graph.get_state(cfg)
@@ -104,7 +104,7 @@ def answer(thread: str, a: Answer) -> dict:
             graph, cfg = _open(a.case_id, thread)
             state = graph.get_state(cfg)
         if state.values["case_id"] != a.case_id or state.values.get("fingerprint") != a.fingerprint:
-            raise HTTPException(409, "This decision is not the one you were shown. Open the case again.")
+            raise HTTPException(409, "This decision has changed since you opened it, so nothing was paid. Pick the case again to see the new one.")
         if state.next:  # an answer that was already given is not asked for twice
             graph.invoke(Command(resume=a.model_dump(include={"decision", "by", "fingerprint"})), cfg)
         return {"thread": thread, **view(graph.get_state(cfg).values)}
