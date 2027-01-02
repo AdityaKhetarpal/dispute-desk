@@ -21,6 +21,8 @@ with TestClient(app) as client:
         r = client.post(f"/api/cases/{cid}/open")
         r.raise_for_status()
         data[cid] = {k: v for k, v in r.json().items() if k != "thread"}
+        if cid in words["notes"]:
+            data[cid]["note"] = words["notes"][cid]
         tabs.append(f'<button type="button" data-id="{cid}" aria-pressed="{str(i == 0).lower()}"><b>{html.escape(label[0])}</b><span>{html.escape(label[1])}</span></button>')
 
 
@@ -44,6 +46,6 @@ web = ROOT / "web"
 shutil.rmtree(web, ignore_errors=True)
 web.mkdir()
 (web / "index.html").write_text(page, encoding="utf-8")
-for f in ("app.js", "style.css", "favicon.svg", "anek.woff2", "anek-rupee.woff2", "OFL.txt"):
+for f in ("app.js", "style.css", "favicon.svg", "anek.woff2", "anek-rupee.woff2", "OFL.txt", "share.png"):
     shutil.copy(ROOT / "site" / f, web / f)
 print(f"web/index.html: {len(page) // 1024} KB")

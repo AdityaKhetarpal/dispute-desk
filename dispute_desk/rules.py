@@ -86,14 +86,14 @@ def fraud(cause: str, txns: list[dict], *, told_bank: dict | None, told_1930: da
                                      "The fault was ours, so you do not bear any of this loss.") for t in txns])
 
     if cause == "customer_made_it":
-        return _result("decline", [], [_no("The records show the customer made this payment, so it is not fraud. The customer must be told why (76S).",
+        return _result("decline", [], [_no("The records show the customer made this payment, so it is not fraud. The customer must be told why (RBI rule 76S).",
                                         "The merchant's records show that this payment was made by you.")])
 
     if cause == "partner_breach":
         if _in_time(txns, bank_day):
             return _result("pay", [_line(t["id"], t["amount"], "76M", "Another company was breached and the customer told the bank within 5 days.",
                                          "Another company's systems were breached and you told us in time, so you do not bear any of this loss.") for t in txns])
-        return refer("Another company was breached, but the bank was told after 5 days. RBI leaves this to the bank's own policy (76M).")
+        return refer("Another company was breached, but the bank was told after 5 days. RBI leaves this to the bank's own policy (RBI rule 76M).")
 
     if cause == "customer_tricked":
         reported = (told_bank["date"], told_bank["time"]) if told_bank else None
@@ -131,7 +131,7 @@ def fraud(cause: str, txns: list[dict], *, told_bank: dict | None, told_1930: da
                     reasons.append(_no("The money has already been recovered.", "Your money has already been recovered."))
         return _result("pay" if lines else "decline", lines, reasons)
 
-    return refer("The records do not show who was at fault. The bank has to prove a customer was at fault (76K), so a person must look.")
+    return refer("The records do not show who was at fault. The bank has to prove a customer was at fault (RBI rule 76K), so a person must look.")
 
 
 def failed_payment(txn: dict, today: date) -> dict:

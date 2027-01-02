@@ -20,6 +20,7 @@ const marked = (text, words) => {
   const n = words.replace(/[.!?…]+$/, "").length;
   return [text.slice(0, i), el("mark", { textContent: text.slice(i, i + n) }), text.slice(i + n)];
 };
+const MAIN = "the words the agent relied on";
 const date = (iso) => new Date(iso + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long" });
 
 async function call(path, body) {
@@ -38,8 +39,8 @@ function open(id) {
 
 function passbook(c) {
   const rows = c.records.filter((r) => r.source === "payment").map((r) => {
-    const m = r.text.match(/^(.+?) \d\d:\d\d, (₹[\d,.]*\d) by .+? to (.+?)\. Approved/);
-    return el("tr", {}, el("td", { textContent: m[1] }), el("td", { textContent: m[3] }), el("td", { textContent: "− " + m[2] }));
+    const m = r.text.match(/^(.+?) (\d\d:\d\d), (₹[\d,.]*\d) by .+? to (.+?)\. Approved/);
+    return el("tr", {}, el("td", {}, m[1] + " ", el("span", { textContent: m[2] })), el("td", { textContent: m[4] }), el("td", { textContent: "− " + m[3] }));
   });
   if (c.refund) rows.push(el("tr", { className: "in" }, el("td", { textContent: "Now" }), el("td", { textContent: `Refund ${c.refund.ref}` }), el("td", { textContent: "+ " + c.refund.amount })));
   return el("table", { className: "book" }, el("caption", { textContent: `${c.customer}'s account` }), el("tbody", {}, ...rows));
@@ -47,16 +48,20 @@ function passbook(c) {
 
 function draw(c, note) {
   const d = c.decision, done = c.status !== "waiting for approval" && c.status !== "with a person";
-  const left = el("div", { className: "left" },
-    el("h3", { textContent: "The complaint" }), el("p", { className: "says" }, ...marked(c.complaint, c.proof_words)),
+  const said = marked(c.complaint, c.proof_words), inComplaint = said.length > 1;
+  const top = el("div", { className: "left first" },
+    el("h3", { textContent: "The complaint" }), el("p", { className: "says" }, ...said),
+    inComplaint && el("p", { className: "hint" }, el("mark", { textContent: "Highlighted" }), `: ${MAIN}.`),
+    c.note && el("p", { className: "hint", textContent: c.note }));
+  const left = el("div", { className: "left rest" },
     el("h3", { textContent: "What the agent found" }),
     el("ul", { className: "rec" }, ...c.records.map((r) => el("li", { className: r.proof ? "proof" : "" },
-      el("strong", {}, SOURCE[r.source], r.proof ? el("span", { className: "tagp", textContent: " (the proof)" }) : ""), r.text))),
-    c.letter && el("h3", { textContent: "The letter it wrote" }), c.letter && el("p", { className: "letter", textContent: c.letter }));
+      el("strong", {}, SOURCE[r.source], r.proof ? el("span", { className: "tagp", textContent: " (the proof)" }) : ""), ...(inComplaint ? [r.text] : marked(r.text, c.proof_words))))),
+    c.letter && el("h3", { textContent: done ? "The letter" : "The letter, ready to send" }), c.letter && el("p", { className: "letter", textContent: c.letter }));
 
-  const title = d.action === "pay" ? ["sum", `Pay ${d.total}`] : d.action === "decline" ? ["sum words", "No refund"] : ["sum words", "The agent will not decide this one"];
+  const title = d.action === "pay" ? ["sum", `Pay ${d.total}`] : d.action === "decline" ? ["sum words", "No refund"] : ["sum words", "A person must decide this"];
   const why = [...d.lines.map((l) => (d.lines.length > 1 ? `${l.amount}: ` : "") + l.why), ...d.reasons.map((r) => r.why)];
-  const right = el("div", { className: "right" }, passbook(c),
+  const right = el("div", { className: "stick" }, passbook(c),
     el("p", { className: title[0], textContent: title[1] }),
     el("ul", { className: "why" }, c.cause && c.cause !== "unclear" && el("li", {}, el("strong", { textContent: CAUSE[c.cause] + "." })), ...why.map((w) => el("li", { textContent: w }))),
     d.deadlines.length > 0 && el("p", { className: "due", textContent: d.deadlines.map((x) => `${x.what} by ${date(x.by)}.`).join(" ") }));
@@ -68,7 +73,7 @@ function draw(c, note) {
     no.onclick = () => answer("reject", [yes, no]);
     right.append(el("div", { className: "act" }, yes, no));
   } else if (!done) {
-    right.append(el("p", { className: "after", textContent: "No refund is drafted, so there is nothing to approve. A person takes the case from here." }));
+    right.append(el("p", { className: "after", textContent: "The agent stops here. It has drafted no refund, so there is nothing to approve." }));
   } else {
     const paid = Boolean(c.refund), back = c.status.startsWith("sent back");
     const again = el("button", { type: "button", className: "link", textContent: "Start this case again" });
@@ -77,7 +82,7 @@ function draw(c, note) {
       el("p", { className: "after", textContent: back ? "Nothing was paid and no letter was sent." : paid ? `${c.refund.amount} is in the account. The letter is on its way.` : "The letter is on its way. No money moved." }), again);
   }
   if (note) right.append(el("p", { className: "err", role: "alert", textContent: note }));
-  sheet.replaceChildren(left, right);
+  sheet.replaceChildren(top, el("div", { className: "right" }, right), left);
 }
 
 async function answer(decision, buttons) {
@@ -88,7 +93,7 @@ async function answer(decision, buttons) {
     const live = await opening;
     const out = await call(`/api/threads/${live.thread}/answer`, { case_id: shown.case_id, decision, fingerprint: shown.fingerprint });
     if (current !== shown) return;
-    draw(out);
+    draw({ ...out, note: shown.note });
     sheet.querySelector(".stamp").focus({ preventScroll: true });
   } catch (e) {
     opening = null;
