@@ -24,6 +24,17 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .top, .tint { background: var(--book); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-top: 12px; }
 .bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.bar .watch { gap: 9px; padding: 0 16px; border-radius: 6px; background: var(--pad); color: #fff; font-weight: 650; text-decoration: none; }
+.bar .watch:hover { background: var(--pad-dark); }
+.watch svg { width: 12px; }
+#demo { width: min(1200px, calc(100vw - 32px), calc((100dvh - 110px) * 16 / 9)); max-width: none; padding: 0; border: 0; border-radius: 10px; background: var(--ink); color: #fff; overflow: hidden; }
+#demo::backdrop { background: rgb(10 18 13 / .82); }
+#demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.dbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 8px 8px 18px; }
+.dbar h2 { font-size: 21px; font-stretch: 100%; letter-spacing: 0; }
+.dbar button { flex: none; font: inherit; font-weight: 650; min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+.dbar :focus-visible { outline-color: #b7a9ea; }
 .brand { gap: 10px; font-weight: 700; font-size: 21px; text-decoration: none; }
 .brand svg { width: 30px; }
 .hero { padding-top: clamp(28px, 3.6vw, 48px); padding-bottom: clamp(32px, 3.6vw, 48px); }

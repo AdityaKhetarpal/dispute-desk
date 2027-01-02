@@ -109,3 +109,14 @@ async function answer(decision, buttons) {
 
 tabs.forEach((t) => t.addEventListener("click", () => open(t.dataset.id)));
 open(tabs[0].dataset.id);
+
+// The demo opens over the page. Without JavaScript the link opens the video file.
+const demo = document.getElementById("demo"), video = demo.querySelector("video");
+document.getElementById("watch").addEventListener("click", (e) => {
+  e.preventDefault();
+  demo.showModal();
+  video.play().catch(() => {}); // if the browser blocks it, the play button is there
+});
+document.getElementById("demo-x").addEventListener("click", () => demo.close());
+demo.addEventListener("click", (e) => { if (e.target === demo) demo.close(); });
+demo.addEventListener("close", () => video.pause());

@@ -46,6 +46,6 @@ web = ROOT / "web"
 shutil.rmtree(web, ignore_errors=True)
 web.mkdir()
 (web / "index.html").write_text(page, encoding="utf-8")
-for f in ("app.js", "style.css", "favicon.svg", "anek.woff2", "anek-rupee.woff2", "OFL.txt", "share.png"):
+for f in ("app.js", "style.css", "favicon.svg", "anek.woff2", "anek-rupee.woff2", "OFL.txt", "share.png", "demo.mp4", "demo.vtt", "demo.jpg"):
     shutil.copy(ROOT / "site" / f, web / f)
 print(f"web/index.html: {len(page) // 1024} KB")
